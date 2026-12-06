@@ -343,6 +343,35 @@ textarea{min-height:140px;resize:vertical;line-height:1.6}
 .dm{font-size:14px;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
 @media (prefers-reduced-motion:no-preference){.card,.brow{transition:transform .15s}.card:active,.brow:active{transform:scale(.98)}}
 .bbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px}.bbar::-webkit-scrollbar{display:none}.bbar .bsel,.bbar .bchip{flex:none}.bbar .bchip{display:inline-flex;align-self:center;overflow:visible}.bbar .bsel select{padding:6px 6px;max-width:122px;font-size:12.5px}.bbar .bchip{font-size:12.5px;padding:6px 10px}.bbar .bsel span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.xc{display:flex;flex-direction:column}
+.xc .imgs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}.xc .imgs::-webkit-scrollbar{display:none}
+.xc .th,.xc .add,.xc .tcard{flex:none;width:96px;height:128px;border-radius:10px;position:relative;overflow:hidden}
+.xc .th{background:var(--surface) center/cover no-repeat;padding:0}
+.xc .th .x{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:14px;line-height:22px;text-align:center}
+.xc .th .c1,.xc .tcard .c1{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.45);color:#fff;font-size:11px;font-weight:600;text-align:center;padding:3px 0}
+.xc .add{border:1.5px dashed var(--line);color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12px;background:none}
+.xc .add b{font-size:30px;font-weight:300;line-height:1}
+.xc .tcard{padding:10px 8px 26px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:700;font-size:13px;line-height:1.3;color:#1B1B1F;white-space:pre-line;text-align:left}
+.xc .tedit{background:var(--surface);border-radius:12px;padding:10px 12px 12px;margin-bottom:6px}
+.xc .tedit small{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.xc .tedit textarea{border:0;background:none;padding:0;min-height:46px;font-weight:700;resize:none;border-radius:0}
+.xc .tedit .swatches{margin-top:8px}.xc .tedit .swatches button{width:26px;height:26px;border-radius:50%}
+.xc .ttl{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:14px 0 12px;font-size:17px;font-weight:700}
+.xc .bdy{border:0;background:none;padding:12px 0;border-radius:0;min-height:200px;resize:none;font-size:15px;line-height:1.7}
+.xc .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-top:1px solid var(--line);font-size:14px}
+.xc .row>span:first-child{font-weight:600;white-space:nowrap}
+.xc .hint{font-size:12px;color:var(--muted);font-weight:400}
+.xc .chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.xc .chips button{padding:5px 13px;border-radius:999px;background:var(--surface);color:var(--muted);font-size:13px}
+.xc .chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.xc .brandrow{border-top:1px solid var(--line);padding:12px 0}
+.xc .pubbar{position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));margin-top:6px}
+.xc .pubbar .submit{width:100%;margin:0;border-radius:999px;padding:13px}
+.cover.ph{padding:0;background:var(--surface) center/cover no-repeat;aspect-ratio:3/4;min-height:0!important}
+.galw{position:relative;margin-bottom:4px}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:10px;aspect-ratio:3/4;max-height:72vh;scrollbar-width:none;background:var(--surface)}.gal::-webkit-scrollbar{display:none}
+.gal img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;min-width:0}
+.gcount{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.5);color:#fff;font-size:12px;padding:2px 9px;border-radius:999px}
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}*{-webkit-tap-highlight-color:transparent}button,a,img,label,.logo,.tabs{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}#a2hs{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 72px);z-index:9999;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 40px 12px 14px;font-size:13px;line-height:1.5;box-shadow:0 8px 28px rgba(0,0,0,.25);max-width:420px;margin:0 auto}#a2hs b{display:block;font-size:14px;margin-bottom:2px}#a2hs .x{position:absolute;top:6px;right:6px;width:30px;height:30px;font-size:18px;color:inherit;opacity:.7}#a2hs .go{margin-top:8px;background:var(--gold);color:#fff;border-radius:999px;padding:6px 16px;font-weight:600}</style>
 </head>
@@ -443,7 +472,7 @@ const likesOf=p=>(+p.likes||0)+(S.liked.includes(p.id)?1:0);
 const SAVEI=`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>`;
 function cardHTML(p){const b=p.brand&&B(p.brand);const h=[150,190,170,210][p.id.length%4+ (p.title.length%2)]||180;
  return `<button class="card" data-post="${p.id}">
-  <div class="cover" style="background:${PALE[p.c%6]};min-height:${h}px"><span class="kicker">${esc(p.kicker||"NOTE")}</span>${esc(p.cover).replace(/\n/g,"<br>")}</div>
+  ${p.imgs&&p.imgs.length?`<div class="cover ph" style="background-image:url(&quot;${esc(p.imgs[0])}&quot;)" role="img" aria-label="${esc(p.title)}"></div>`:`<div class="cover" style="background:${PALE[p.c%6]};min-height:${h}px"><span class="kicker">${esc(p.kicker||"NOTE")}</span>${esc(p.cover).replace(/\n/g,"<br>")}</div>`}
   <div class="cbody">${p.pinned&&S.nav==="me"||p.vis==="private"?`<div class="ctags">${p.pinned&&S.nav==="me"?`<span class="ctag pin">${L("置顶","Pinned")}</span>`:""}${p.vis==="private"?`<span class="ctag">${L("仅自己可见","Only me")}</span>`:""}</div>`:""}<div class="ctitle">${esc(p.title)}</div>
   ${b?`<span class="bchip">${esc(b.name)} · <b>${esc(shortFee(b.fee))}</b></span>`:""}
   <div class="meta"><span class="av">${dotHTML(p.user,"")}<span>${esc(p.user)}</span>${badge(p.user,true)}</span><span class="lk${S.liked.includes(p.id)?" on":""}">${HEART}${likesOf(p)}</span></div></div></button>`}
@@ -804,7 +833,7 @@ function openBrandNow(id){openSheet(`<div class="sbar"><button class="back" data
 
 function openPost(id){const p=posts().find(x=>x.id===id),b=p.brand&&B(p.brand);
  openSheet(`<div class="sbar"><button class="back" data-close>‹ ${T("返回")}</button><span class="sacts">${p.user!==S.me.name?`<button class="dm" data-dm="${id}">${T("私信作者")}</button>`:""}<button class="ticon share" data-share="p/${id}" aria-label="${L("分享","Share")}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg></button></span></div>
- <article class="post"><div class="cover bigcover" style="background:${PALE[p.c%6]}"><span class="kicker">${esc(p.kicker||"NOTE")}</span>${esc(p.cover).replace(/\n/g,"<br>")}</div>
+ <article class="post">${p.imgs&&p.imgs.length?`<div class="galw"><div class="gal" id="gal">${p.imgs.map((u,i)=>`<img src="${esc(u)}" alt="${L("图片","Photo")} ${i+1}" loading="${i?"lazy":"eager"}">`).join("")}</div>${p.imgs.length>1?`<span class="gcount" id="gcount">1/${p.imgs.length}</span>`:""}</div>`:`<div class="cover bigcover" style="background:${PALE[p.c%6]}"><span class="kicker">${esc(p.kicker||"NOTE")}</span>${esc(p.cover).replace(/\n/g,"<br>")}</div>`}
  ${p.vis==="private"?`<p class="privnote">${L("仅自己可见 · 别人看不到这篇笔记","Only me · no one else can see this note")}</p>`:""}<h1>${esc(p.title)}</h1><div class="meta" style="margin-bottom:12px"><span class="av">${dotHTML(p.user,"")}<span>${esc(p.user)}</span>${badge(p.user)}</span></div>
  <div class="txt">${esc(p.body)}</div>
  ${b?`<button class="linkcard" data-brand="${b.id}">${avHTML(b)}<span><b>${esc(b.name)}</b><small>${T("加盟费")} ${esc(b.fee)} · ${L("投资","Invest")} ${esc(b.invest)} · ${esc(b.units)}</small></span><span class="go">FDD ›</span></button>`:""}</article>
@@ -815,15 +844,28 @@ function openPost(id){const p=posts().find(x=>x.id===id),b=p.brand&&B(p.brand);
  <button class="pact${S.saved.includes(id)?" on":""}" data-save="${id}" aria-pressed="${S.saved.includes(id)}" aria-label="${T("收藏")}">${SAVEI}<span>${S.saved.includes(id)?T("已收藏"):T("收藏")}</span></button>
  <button class="pact" data-tocmt="1" aria-label="${T("评论")}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 5h14v11H9l-4 3z"/></svg><span>${commentsFor(id).length}</span></button></div>`)}
 
+const CHS=["投资人","品牌方","法规"];
+function cimgsHTML(){const a=S.cimgs||[];
+ if(!a.length){const tx=(($("#fc")||{}).value||"").trim()||L("封面大字","Cover text");
+  return `<div class="tcard" style="background:${PALE[S.color%6]}">${esc(tx)}<span class="c1">${L("文字封面","Text cover")}</span></div><button type="button" class="add" data-cadd="1"><b>+</b>${L("添加照片","Add photos")}</button>`}
+ return a.map((u,i)=>`<button type="button" class="th" style="background-image:url(&quot;${u}&quot;)" data-cmove="${i}" aria-label="${i?L("设为封面","Make cover"):L("封面","Cover")}"><span class="x" data-cdel="${i}" role="button" aria-label="${L("删除这张","Remove")}">×</span>${i?"":`<span class="c1">${L("封面","Cover")}</span>`}</button>`).join("")
+  +(a.length<9?`<button type="button" class="add" data-cadd="1"><b>+</b>${a.length}/9</button>`:"")}
+function cimgsRefresh(){const w=$("#cimgs");if(!w)return;w.innerHTML=cimgsHTML();const t=$("#tedit");if(t)t.hidden=(S.cimgs||[]).length>0}
+// Resize a photo so its long side is at most `max` px, keeping its shape
+function fitImg(file,max,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.84))};im.onerror=()=>toast(L("这张图片打不开，换一张试试","Can't open this image. Try another."));im.src=r.result};r.readAsDataURL(file)}
 function openCompose(pre,editId){const ed=editId?rawPost(editId):null;S.color=ed?ed.c%6:pre?B(pre).c:0;if(ed)pre=ed.brand||"";
+ S.cimgs=ed&&ed.imgs?[...ed.imgs]:[];S.cch=ed&&CHS.includes(ed.ch)?ed.ch:"投资人";
  openSheet(`<div class="sbar"><button class="back" data-close>‹ ${L("取消","Cancel")}</button><span style="font-size:12px;color:var(--muted)">${ed?L("编辑笔记","Edit note"):L("发布笔记","New note")}</span></div>
- <form id="cf" data-edit="${ed?ed.id:""}"><label>${L("封面大字（换行用回车）","Cover text (press Enter for a new line)")}<textarea id="fc" style="min-height:70px" maxlength="30" placeholder="${L("比如：加盟费1万刀\n但总部拿走一半","e.g. $10K franchise fee\nbut half goes to HQ")}" required>${ed?esc(ed.cover):""}</textarea></label>
- <label>${L("封面颜色","Cover color")}<div class="swatches">${PALE.map((c,i)=>`<button type="button" data-sw="${i}" aria-label="${L("颜色","Color")} ${i+1}" aria-pressed="${i===S.color}" style="background:${c}"></button>`).join("")}</div></label>
- <label>${L("标题","Title")}<input type="text" id="ft" maxlength="60" required placeholder="${L("一句话说清楚你要讲什么","Say what it's about in one line")}" value="${ed?esc(ed.title):""}"></label>
- <label>${L("正文","Body")}<textarea id="fb" required placeholder="${L("分享你的看法、经历或FDD解读","Share your view, experience or FDD analysis")}">${ed?esc(ed.body):""}</textarea></label>
- <div class="lbl">${L("关联品牌（选填，读者可一键查看 FDD）","Linked brand (optional — readers can open its FDD)")}${pickerHTML("fbr",pre||"",false)}</div>
- <label>${L("频道","Channel")}<select id="fch">${["投资人","品牌方","法规"].map(x=>`<option value="${x}"${ed&&ed.ch===x?" selected":""}>${T(x)}</option>`).join("")}</select></label>
- <button class="submit" type="submit">${ed?L("保存修改","Save changes"):L("发布","Post")}</button></form>`)}
+ <form id="cf" class="xc" data-edit="${ed?ed.id:""}">
+ <div class="imgs" id="cimgs"></div><input type="file" id="cfile" accept="image/*" multiple hidden>
+ <div class="tedit" id="tedit"><small>${L("没有照片也行：写两行封面大字，选个底色","No photos? Write two lines of cover text and pick a color")}</small><textarea id="fc" rows="2" maxlength="30" placeholder="${L("比如：加盟费1万刀\n但总部拿走一半","e.g. $10K franchise fee\nbut half goes to HQ")}">${ed?esc(ed.cover):""}</textarea>
+ <div class="swatches">${PALE.map((c,i)=>`<button type="button" data-sw="${i}" aria-label="${L("颜色","Color")} ${i+1}" aria-pressed="${i===S.color}" style="background:${c}"></button>`).join("")}</div></div>
+ <input type="text" id="ft" class="ttl" maxlength="60" required placeholder="${L("填写标题会有更多赞哦","A good title gets more likes")}" value="${ed?esc(ed.title):""}" aria-label="${L("标题","Title")}">
+ <textarea id="fb" class="bdy" required placeholder="${L("添加正文：分享你的看法、经历或 FDD 解读","Add text: your view, experience or FDD take")}" aria-label="${L("正文","Body")}">${ed?esc(ed.body):""}</textarea>
+ <div class="brandrow"><div class="row" style="border:0;padding:0 0 8px"><span># ${L("关联品牌","Link a brand")}</span><span class="hint">${L("选填，读者可一键查看 FDD","Optional — readers can open its FDD")}</span></div>${pickerHTML("fbr",pre||"",false)}</div>
+ <div class="row"><span>${L("频道","Channel")}</span><span class="chips">${CHS.map(x=>`<button type="button" data-cch="${x}" aria-pressed="${x===S.cch}">${T(x)}</button>`).join("")}</span><input type="hidden" id="fch" value="${S.cch}"></div>
+ <div class="pubbar"><button class="submit" type="submit">${ed?L("保存修改","Save changes"):L("发布笔记","Post")}</button></div></form>`);
+ cimgsRefresh()}
 function pmenuHTML(id,view){const p=rawPost(id)||{},pr=p.vis==="private";
  if(view==="priv")return `<button role="menuitem" class="pback" data-pmview="main" data-pid="${id}">‹ ${L("权限设置","Privacy")}</button>
   <button role="menuitemradio" aria-checked="${!pr}" data-pvis="public" data-pid="${id}"><b>${L("公开可见","Public")}</b><small>${L("所有人都能看到","Everyone can see it")}</small></button>
@@ -837,6 +879,15 @@ function openDelConfirm(id){openSheet(`<div class="sbar"><button class="back" da
  <div class="confirm"><b>${L("删除这篇笔记？","Delete this note?")}</b><p>${L("删除后，笔记、评论和点赞都会一起删掉，不能恢复。","The note, its comments and likes will be removed. This can't be undone.")}</p>
  <button class="submit danger" data-pdelok="${id}">${L("删除","Delete")}</button><button class="dm" data-post="${id}" style="padding:11px;border-radius:10px">${L("取消","Cancel")}</button></div>`)}
 
+document.addEventListener("click",e=>{const x=e.target.closest("[data-cdel]");if(x){e.preventDefault();e.stopPropagation();S.cimgs.splice(+x.dataset.cdel,1);cimgsRefresh();return}
+ const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.cadd){$("#cfile").click()}
+ else if(d.cmove&&+d.cmove>0){const [u]=S.cimgs.splice(+d.cmove,1);S.cimgs.unshift(u);cimgsRefresh()}
+ else if(d.cch){S.cch=d.cch;$("#fch").value=d.cch;document.querySelectorAll("[data-cch]").forEach(z=>z.setAttribute("aria-pressed",z.dataset.cch===d.cch))}},true);
+document.addEventListener("change",e=>{if(e.target.id!=="cfile")return;const fs=[...e.target.files].slice(0,9-(S.cimgs||[]).length);if(e.target.files.length>fs.length)toast(L("最多 9 张","Up to 9 photos"));
+ fs.forEach(f=>fitImg(f,1440,u=>{if(S.cimgs.length<9){S.cimgs.push(u);cimgsRefresh()}}));e.target.value=""});
+document.addEventListener("input",e=>{if(e.target.id==="fc"&&!(S.cimgs||[]).length)cimgsRefresh();if(e.target.id==="fb"){e.target.style.height="auto";e.target.style.height=Math.max(200,e.target.scrollHeight)+"px"}});
+document.addEventListener("scroll",e=>{if(e.target.id!=="gal")return;const g=e.target,n=Math.round(g.scrollLeft/g.clientWidth)+1,c=$("#gcount");if(c)c.textContent=n+"/"+g.children.length},true);
 document.addEventListener("click",async e=>{const t=e.target.closest("button");if(!e.target.closest(".pown"))closePmenu();if(!t)return;const d=t.dataset;
  if(t.id==="tact"){if(t.dataset.act==="search"){S.searchOpen=!S.searchOpen;if(!S.searchOpen){S.q="";$("#q").value=""}render();if(S.searchOpen)$("#q").focus()}else if(t.dataset.act==="settings")openSettings();return}
  if(d.onb){openOnb(d.onb);return}
@@ -887,7 +938,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest("button");i
  else if(d.thread)openThread(d.thread);
  else if(d.dm){const p=posts().find(x=>x.id===d.dm);if(S.cloud&&p.cloud){if(needAuth(L("登录后才能私信","Log in to message")))return;cOpenDM(p.uid,p.brand);return}const t=threadFor(p.user,p.user.length%6,p.brand);persist();render();openThread(t.id)}
  else if(d.ask){if(S.cloud){if(needAuth(L("登录后才能私信顾问","Log in to message an advisor")))return;cAdvisor(d.ask);return}const t=threadFor("商链顾问",4,d.ask);persist();render();openThread(t.id)}
- else if(d.sw){S.color=+d.sw;document.querySelectorAll("[data-sw]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sw===d.sw))}
+ else if(d.sw){S.color=+d.sw;document.querySelectorAll("[data-sw]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sw===d.sw));cimgsRefresh()}
  else if("bio" in d){const el=(t.closest(".bpage")||document).querySelector(".pbio"),o=el.classList.toggle("open");t.textContent=o?T("收起"):T("展开");t.setAttribute("aria-expanded",o)}
  else if(d.toast)toast(d.toast)});
 document.addEventListener("submit",async e=>{const fid=e.target.id;
@@ -919,12 +970,17 @@ document.addEventListener("submit",async e=>{const fid=e.target.id;
  if(e.target.id==="mf"){e.preventDefault();const t=S.threads.find(x=>x.id===S.thread),v=$("#mi").value.trim();if(!t||!v)return;if(t.cloud&&!await cSend(t,v))return;
   t.msgs.push({me:true,t:v});t.time=L("刚刚","now");S.threads=[t,...S.threads.filter(x=>x!==t)];persist();render();openThread(t.id);$("#mi").focus();return}
  if(e.target.id!=="cf")return;e.preventDefault();
- const editId=e.target.dataset.edit;
- if(editId){const o=rawPost(editId);if(!o)return;const f={ch:$("#fch").value,brand:$("#fbr").value||null,c:S.color,cover:$("#fc").value.trim(),title:$("#ft").value.trim(),body:$("#fb").value.trim()};
-  if(S.cloud){const b=e.target.querySelector(".submit");b.disabled=true;b.textContent=L("保存中…","Saving…");if(!await cUpdatePost(editId,f)){b.disabled=false;b.textContent=L("保存修改","Save changes");return}}
-  Object.assign(o,f);persist();openPost(editId);render();toast(L("已保存修改","Changes saved"));return}
- const p={id:"m"+Date.now(),ch:$("#fch").value,brand:$("#fbr").value||null,c:S.color,kicker:"NOTE",cover:$("#fc").value.trim(),title:$("#ft").value.trim(),body:$("#fb").value.trim(),user:S.me.name,likes:0};
- if(S.cloud){const b=e.target.querySelector(".submit");b.disabled=true;b.textContent=L("发布中…","Posting…");if(!await cPost(p)){b.disabled=false;b.textContent=L("发布","Post");return}}else S.mine.unshift(p);
+ const editId=e.target.dataset.edit,btn=e.target.querySelector(".submit"),label=btn.textContent;
+ const imgs0=[...(S.cimgs||[])],title=$("#ft").value.trim(),cover=$("#fc").value.trim()||(imgs0.length?"":title.slice(0,24));
+ const busy=on=>{btn.disabled=on;btn.textContent=on?(imgs0.some(u=>u.startsWith("data:"))?L("上传图片中…","Uploading photos…"):editId?L("保存中…","Saving…"):L("发布中…","Posting…")):label};
+ let imgs=imgs0;
+ if(S.cloud&&imgs0.some(u=>u.startsWith("data:"))){busy(true);try{imgs=await Promise.all(imgs0.map((u,i)=>upMedia(u,"post-"+i)))}catch(er){busy(false);cloudErr(er,"上传图片");return}}
+ const f={ch:$("#fch").value,brand:$("#fbr").value||null,c:S.color,cover,title,body:$("#fb").value.trim(),imgs};
+ if(editId){const o=rawPost(editId);if(!o)return;f.clearTr=!!o.en&&(o.title!==f.title||o.body!==f.body||o.cover!==f.cover);
+  if(S.cloud){busy(true);if(!await cUpdatePost(editId,f)){busy(false);return}}
+  if(f.clearTr)o.en=undefined;delete f.clearTr;Object.assign(o,f);persist();openPost(editId);render();toast(L("已保存修改","Changes saved"));return}
+ const p={id:"m"+Date.now(),kicker:"NOTE",user:S.me.name,likes:0,...f};
+ if(S.cloud){busy(true);if(!await cPost(p)){busy(false);return}}else S.mine.unshift(p);
  persist();closeSheet();S.nav="feed";S.tab="推荐";render();window.scrollTo(0,0);toast(L("已发布","Posted"))});
 document.addEventListener("input",e=>{if(e.target.classList&&e.target.classList.contains("pkq"))pickSearch(e.target)});
 $("#q").addEventListener("input",e=>{S.q=e.target.value;const pos=e.target.selectionStart;render();e.target.focus();try{e.target.setSelectionRange(pos,pos)}catch(_){}});
@@ -1038,7 +1094,7 @@ async function loadAll(){if(!sb)return;
  await loadPeople(uids);
  const cnt={};(ls||[]).forEach(l=>cnt[l.post_id]=(cnt[l.post_id]||0)+1);
  const myLikes=S.uid?(ls||[]).filter(l=>l.user_id===S.uid).map(l=>l.post_id):[];
- S.cloudPosts=(ps||[]).map(p=>({id:p.id,ch:p.channel,brand:p.brand_id,c:p.color||0,kicker:p.kicker,cover:p.cover_text||"",title:p.title,body:p.body,vis:p.visibility||"public",pinned:!!p.pinned,user:pname(p.author),uid:p.author,likes:(cnt[p.id]||0)-(myLikes.includes(p.id)?1:0),cloud:true,en:p.translation&&typeof p.translation==="object"?p.translation:undefined}));
+ S.cloudPosts=(ps||[]).map(p=>({id:p.id,ch:p.channel,brand:p.brand_id,c:p.color||0,kicker:p.kicker,cover:p.cover_text||"",title:p.title,body:p.body,vis:p.visibility||"public",pinned:!!p.pinned,imgs:Array.isArray(p.images)?p.images:[],user:pname(p.author),uid:p.author,likes:(cnt[p.id]||0)-(myLikes.includes(p.id)?1:0),cloud:true,en:p.translation&&typeof p.translation==="object"?p.translation:undefined}));
  ids.forEach(id=>{S.comments[id]=(cs||[]).filter(c=>c.post_id===id).map(c=>({user:pname(c.author),text:c.body,id:c.id}))});
  const local=a=>a.filter(x=>!isUuid(x));
  if(S.uid){const [{data:sv},{data:fl}]=await Promise.all([sb.from("saves").select("post_id").order("created_at",{ascending:false}),sb.from("follows").select("brand_id").order("created_at",{ascending:false})]);
@@ -1061,9 +1117,9 @@ async function upVerify(file,uid){const safe=file.name.replace(/[^\w.\-]+/g,"_")
 async function cToggle(tbl,col,val,on){const r=on?await sb.from(tbl).insert({user_id:S.uid,[col]:val}):await sb.from(tbl).delete().eq("user_id",S.uid).eq(col,val);if(r.error)cloudErr(r.error,"同步")}
 async function cComment(pid,text){const {data,error}=await sb.from("comments").insert({post_id:pid,author:S.uid,body:text}).select().single();if(error){cloudErr(error,"评论");return false}
  (S.comments[pid]=S.comments[pid]||[]).push({user:S.me.name,text,id:data.id});return true}
-async function cPost(p){const {data,error}=await sb.from("posts").insert({author:S.uid,channel:p.ch,brand_id:p.brand,kicker:p.kicker,cover_text:p.cover,title:p.title,body:p.body,color:p.c}).select().single();
+async function cPost(p){const {data,error}=await sb.from("posts").insert({author:S.uid,channel:p.ch,brand_id:p.brand,kicker:p.kicker,cover_text:p.cover,title:p.title,body:p.body,color:p.c,images:p.imgs||[]}).select().single();
  if(error){cloudErr(error,"发布");return false}S.cloudPosts.unshift({...p,id:data.id,uid:S.uid,cloud:true,likes:0});return true}
-async function cUpdatePost(id,f){const {error}=await sb.from("posts").update({channel:f.ch,brand_id:f.brand,color:f.c,cover_text:f.cover,title:f.title,body:f.body}).eq("id",id).eq("author",S.uid);if(error){cloudErr(error,"保存");return false}return true}
+async function cUpdatePost(id,f){const row={channel:f.ch,brand_id:f.brand,color:f.c,cover_text:f.cover,title:f.title,body:f.body,images:f.imgs||[]};if(f.clearTr)row.translation=null;const {error}=await sb.from("posts").update(row).eq("id",id).eq("author",S.uid);if(error){cloudErr(error,"保存");return false}return true}
 async function cPatchPost(id,f){const {error}=await sb.from("posts").update(f).eq("id",id).eq("author",S.uid);if(error){cloudErr(error,"保存");return false}return true}
 async function cDeletePost(id){const {error}=await sb.from("posts").delete().eq("id",id).eq("author",S.uid);if(error){cloudErr(error,"删除");return false}S.cloudPosts=S.cloudPosts.filter(p=>p.id!==id);delete S.comments[id];return true}
 async function cOpenDM(otherId,brand){if(otherId===S.uid){toast(L("这是你自己","That’s you"));return}
