@@ -2,9 +2,19 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="商链">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="application-name" content="商链">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+<meta name="description" content="商链 BizChain：帮华人投资者看懂美国加盟品牌，加盟费、投资额、门店数和 Item 19 收入数据都来自州政府备案的 FDD。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>商链 BizChain</title>
 <style>
 /* Layout: phone-shaped app column — sticky top bar, two-column note feed, bottom tab bar; brand data opens as a full sheet */
@@ -334,7 +344,7 @@ textarea{min-height:140px;resize:vertical;line-height:1.6}
 @media (prefers-reduced-motion:no-preference){.card,.brow{transition:transform .15s}.card:active,.brow:active{transform:scale(.98)}}
 .bbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px}.bbar::-webkit-scrollbar{display:none}.bbar .bsel,.bbar .bchip{flex:none}.bbar .bchip{display:inline-flex;align-self:center;overflow:visible}.bbar .bsel select{padding:6px 6px;max-width:122px;font-size:12.5px}.bbar .bchip{font-size:12.5px;padding:6px 10px}.bbar .bsel span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}*{-webkit-tap-highlight-color:transparent}button,a,img,label,.logo,.tabs{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}#a2hs{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 72px);z-index:9999;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 40px 12px 14px;font-size:13px;line-height:1.5;box-shadow:0 8px 28px rgba(0,0,0,.25);max-width:420px;margin:0 auto}#a2hs b{display:block;font-size:14px;margin-bottom:2px}#a2hs .x{position:absolute;top:6px;right:6px;width:30px;height:30px;font-size:18px;color:inherit;opacity:.7}#a2hs .go{margin-top:8px;background:var(--gold);color:#fff;border-radius:999px;padding:6px 16px;font-weight:600}</style>
 </head>
 <body>
 
@@ -1107,5 +1117,44 @@ async function cUploadDoc(file){try{const path=await upVerify(file);const {error
 
 </script>
 
+<script>
+(function(){
+  if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")){
+    addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+  }
+  var standalone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;
+  if(standalone||window.top!==window)return;
+  var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1), android=/Android/.test(ua);
+  if(!ios&&!android)return;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  if(get("bc-a2hs"))return;
+  var deferred=null;
+  addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e});
+  function show(){
+    if(document.getElementById("a2hs"))return;
+    var en=get("bc-lang")==="en", d=document.createElement("div");
+    d.id="a2hs";
+    var title=en?"Use BizChain like an app":"把商链装到手机上，像 App 一样用";
+    var body=ios
+      ?(en?"Tap the Share button in Safari, then choose “Add to Home Screen”. It opens full screen from your home screen.":"在 Safari 里点底部的「分享」按钮，再选「添加到主屏幕」。以后从桌面图标打开就是全屏的。")
+      :(en?"Install it to open full screen from your home screen.":"安装后从桌面图标打开，就是全屏的。");
+    d.innerHTML="<b></b><span></span>"+(android?"<br><button class='go'></button>":"")+"<button class='x' aria-label='close'>×</button>";
+    d.querySelector("b").textContent=title; d.querySelector("span").textContent=body;
+    var go=d.querySelector(".go");
+    if(go){go.textContent=en?"Install":"安装";go.onclick=function(){
+      if(deferred){deferred.prompt();deferred=null;d.remove();set("bc-a2hs","1")}
+      else{d.querySelector("span").textContent=en?"Open the browser menu (⋮) and choose “Install app” or “Add to Home screen”.":"点浏览器右上角的菜单（⋮），选「安装应用」或「添加到主屏幕」。";go.remove()}
+    }}
+    d.querySelector(".x").onclick=function(){d.remove();set("bc-a2hs","1")};
+    document.body.appendChild(d);
+  }
+  var tries=0, t=setInterval(function(){
+    tries++;
+    if(get("bc-onb")==="1"&&tries>=3){clearInterval(t);show()}
+    else if(tries>150)clearInterval(t);
+  },2000);
+})();
+</script>
 </body>
 </html>

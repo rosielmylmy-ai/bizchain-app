@@ -1,7 +1,13 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="商链 BizChain：帮华人投资者看懂美国加盟品牌。3,000 多个品牌的加盟费、投资额、门店数和 Item 19 收入数据，都来自州政府备案的 FDD。">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" sizes="192x192" href="app/icon-192.png">
+<link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <title>商链 BizChain 官网</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap">
 <style>
 /* Layout: wide desktop site in the app's palette — sticky header, page views switched by #hash, brand library with filter rail + card grid; stacks to one column on phones */
 :root{
@@ -207,6 +213,8 @@ footer{border-top:1px solid var(--line);padding-block:36px;margin-top:24px;color
 .cta p{margin:6px 0 0;opacity:.75}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+</head>
+<body>
 
 <header>
   <div class="wrap hd">
@@ -571,3 +579,6 @@ addEventListener("hashchange",()=>{route();if(location.hash!==lastHash)scrollTo(
 document.getElementById("lang").onclick=()=>{lang=lang==="zh"?"en":"zh";try{localStorage.setItem("bc-lang",lang)}catch(e){}chrome();route()};
 chrome();route();
 </script>
+
+</body>
+</html>
