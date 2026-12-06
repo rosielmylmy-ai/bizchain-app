@@ -1,5 +1,5 @@
 /* 商链 app shell cache: open instantly from cache, refresh in the background. Cross-origin (Supabase) is never cached. */
-const V = "20261206182343";
+const V = "20261206183734";
 const CACHE = "bc-" + V;
 const SHELL = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => {
