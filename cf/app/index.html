@@ -419,6 +419,7 @@ const SEED_THREADS=[
 const S={lang:(()=>{try{return localStorage.getItem("bc-lang")||""}catch(e){return ""}})(),tab:"推荐",nav:"brands",brandCat:"全部",q:"",mine:[],threads:SEED_THREADS,color:0,thread:null,edits:{},liked:[],saved:[],follows:[],comments:{},me:{name:"RosieL",role:"service",svc:"加盟顾问"},onb:false,searchOpen:false};
 try{const ac=JSON.parse(localStorage.getItem("bc-acts")||"{}");["liked","saved","follows"].forEach(k=>{if(Array.isArray(ac[k]))S[k]=ac[k]})}catch(e){}
 try{const d=JSON.parse(localStorage.getItem("bc-mine")||"[]");if(Array.isArray(d))S.mine=d;const t=JSON.parse(localStorage.getItem("bc-threads")||"null");if(Array.isArray(t))S.threads=t;const ed=JSON.parse(localStorage.getItem("bc-brandedits")||"{}");if(ed&&typeof ed==="object")S.edits=ed;const cm=JSON.parse(localStorage.getItem("bc-comments")||"{}");if(cm&&typeof cm==="object")S.comments=cm;const me=JSON.parse(localStorage.getItem("bc-me")||"null");if(me&&me.role)S.me=Object.assign(S.me,me);S.onb=localStorage.getItem("bc-onb")==="1"}catch(e){}
+if(S.me&&S.me.stage==="潜在加盟商")S.me.stage="普通用户";
 const persist=()=>{try{localStorage.setItem("bc-acts",JSON.stringify({liked:S.liked,saved:S.saved,follows:S.follows}))}catch(e){}try{localStorage.setItem("bc-mine",JSON.stringify(S.mine));localStorage.setItem("bc-threads",JSON.stringify(S.threads))}catch(e){}try{localStorage.setItem("bc-comments",JSON.stringify(S.comments));localStorage.setItem("bc-me",JSON.stringify(S.me));localStorage.setItem("bc-onb",S.onb?"1":"0")}catch(e){}try{localStorage.setItem("bc-brandedits",JSON.stringify(S.edits))}catch(e){toast(L("图片太大，保存失败，换一张小一点的试试","Image too large to save. Try a smaller one."))}};
 const ME="RosieL";
 // Demo accounts for the prototype. Names marked 示例 are not real brand staff.
@@ -666,7 +667,7 @@ function userPageHTML(){const me=S.me,mine=myPosts(),likes=mine.reduce((a,p)=>a+
  return `<div class="bpage"><section class="prof">
  <div class="pcover" style="${me.cover?`background-image:url('${me.cover}')`:`background:linear-gradient(135deg,${PALE[1]},${PALE[3]})`}"></div>
  <div class="prow">${meAv("pav")}
-  <div class="pid"><h2>${esc(me.name)}</h2><p>${me.pendingBrand?`${esc(me.pendingBrand)} · ${L("品牌入驻审核中","Brand under review")}`:esc(T(me.stage||"潜在加盟商"))}${me.region?` · ${esc(me.region)}`:""}</p></div>
+  <div class="pid"><h2>${esc(me.name)}</h2><p>${me.pendingBrand?`${esc(me.pendingBrand)} · ${L("品牌入驻审核中","Brand under review")}`:esc(T(me.stage||"普通用户"))}${me.region?` · ${esc(me.region)}`:""}</p></div>
   <button class="follow" data-uedit="1">${T("编辑资料")}</button></div>
  <div class="pstats ps3"><div><b>${mine.length}</b><span>${T("笔记")}</span></div><div><b>${likes}</b><span>${T("获赞")}</span></div><div><b>${S.threads.length}</b><span>${T("私信")}</span></div></div>
  <div class="pbio">${esc(me.intro||L("还没有写简介。介绍一下你的背景、预算范围或想了解的品类，品牌方和服务方更容易找到你。","No bio yet. Share your background, budget or the categories you're exploring so brands and pros can find you."))}</div>
@@ -683,14 +684,14 @@ function mePanel(){const tab=S.meTab||"notes",feed=l=>`<div class="feed">${l.map
   return (bs.length?`<h5 class="gt">${L("关注的品牌","Brands you follow")} · ${bs.length}</h5><div class="blist">${bs.map(b=>`<button class="brow" data-brand="${b.id}">${avHTML(b)}<span><h3>${esc(b.name)}</h3><p>${esc(b.cn)} · ${esc(b.units)} ${L("家","units")}${b.units_change?` <i class="${b.units_change>0?"up":"down"}">${b.units_change>0?"+":""}${b.units_change.toLocaleString()}</i>`:""}</p></span><span class="fig">${esc(shortFee(b.fee))}<small>${T("加盟费")}</small></span></button>`).join("")}</div>`:"")
    +(l.length?`<h5 class="gt">${L("收藏的笔记","Saved notes")} · ${l.length}</h5>${feed(l)}`:"")}
  const cs=myComments();return cs.length?`<div class="mycmts">${cs.map(c=>`<button class="mycmt" data-post="${c.p.id}"><p>${esc(c.text)}</p><span>${L(`评论了「${esc(c.p.title)}」`,`On "${esc(c.p.title)}"`)}</span></button>`).join("")}</div>`:empty(L("还没有发过评论。","No comments yet."))}
-function openUserEdit(){const me=S.me,stages=["潜在加盟商","正在比较品牌","准备签约","已是加盟商"];S.draft={avatar:me.avatar||"",cover:me.cover||""};
+function openUserEdit(){const me=S.me,stages=["普通用户","正在比较品牌","准备签约","已是加盟商"];S.draft={avatar:me.avatar||"",cover:me.cover||""};
  if(me.stage&&!stages.includes(me.stage))stages.push(me.stage);
  openSheet(`<div class="sbar"><button class="back" data-close>‹ ${L("取消","Cancel")}</button><span style="font-size:12px;color:var(--muted)">${T("编辑资料")}</span></div>
  <form id="uef">
  <div class="edcover" id="edcover" style="${me.cover?`background-image:url('${me.cover}')`:`background:linear-gradient(135deg,${PALE[1]},${PALE[3]})`}"><label class="pick">${L("更换背景","Change cover")}<input type="file" id="fcov" accept="image/*" hidden></label></div>
  <div class="edav"><span id="edav">${meAv("pav")}</span><label class="pick dark">${L("更换头像","Change avatar")}<input type="file" id="fav" accept="image/*" hidden></label></div>
  <label>${T("昵称")}<input type="text" id="uname" maxlength="20" required value="${esc(me.name)}"></label>
- <label>${L("目前阶段","Stage")}<select id="ustage">${stages.map(x=>`<option value="${x}"${x===(me.stage||"潜在加盟商")?" selected":""}>${esc(T(x))}</option>`).join("")}</select></label>
+ <label>${L("目前阶段","Stage")}<select id="ustage">${stages.map(x=>`<option value="${x}"${x===(me.stage||"普通用户")?" selected":""}>${esc(T(x))}</option>`).join("")}</select></label>
  <label>${L("所在地","Location")}<input type="text" id="ureg" maxlength="30" placeholder="${T("比如：佛州迈阿密")}" value="${esc(me.region||"")}"></label>
  <label>${L("简介","Bio")}<textarea id="uintro" maxlength="300" style="min-height:100px" placeholder="${L("你的背景、预算范围、想了解的品类","Your background, budget and the categories you're exploring")}">${esc(me.intro||"")}</textarea></label>
  <label>${L("感兴趣的品类（用逗号隔开）","Interests (comma-separated)")}<input type="text" id="uint" maxlength="60" placeholder="${L("餐饮, 健身, 教育","Food, fitness, education")}" value="${esc((me.interests||[]).join(", "))}"></label>
@@ -730,7 +731,7 @@ function openSvcEdit(){const me=S.me;S.draft={avatar:me.avatar||"",cover:me.cove
 function openSettings(){if(S.cloud)return openCloudSettings();const me=S.me,mb=me.brand&&B(me.brand);
  openSheet(`<div class="sbar"><button class="back" data-close>‹ ${T("返回")}</button><span style="font-size:12px;color:var(--muted)">${T("设置")}</span></div>
  <h4 class="edh">${L("账号","Account")}</h4><div class="items"><div class="item"><div class="ihead"><span class="lab">${L("名称","Name")}</span></div><div class="val">${esc(me.name)}${badge(me.name)}</div></div>
- <div class="item"><div class="ihead"><span class="lab">${L("身份","Account type")}</span></div><div class="val">${me.role==="brand"?`${T("品牌方")} · ${esc(mb?mb.name:"")}`:me.role==="service"?`${T("服务方")} · ${esc(T(me.svc))}`:esc(T(me.stage||"潜在加盟商"))}</div></div>
+ <div class="item"><div class="ihead"><span class="lab">${L("身份","Account type")}</span></div><div class="val">${me.role==="brand"?`${T("品牌方")} · ${esc(mb?mb.name:"")}`:me.role==="service"?`${T("服务方")} · ${esc(T(me.svc))}`:esc(T(me.stage||"普通用户"))}</div></div>
  <div class="item"><div class="ihead"><span class="lab">${L("认证状态","Verification")}</span></div><div class="val">${me.role==="user"?L("无需认证","Not required"):L("已认证（演示）","Verified (demo)")}</div></div></div>
  <h4 class="edh" style="margin-top:18px">${T("语言")} · Language</h4><div class="seg"><button data-lang="zh" aria-pressed="${S.lang!=="en"}">中文</button><button data-lang="en" aria-pressed="${S.lang==="en"}">English</button></div>
  <h4 class="edh" style="margin-top:18px">${L("会员与订阅","Plans")}</h4>
@@ -747,7 +748,7 @@ function openCloudSettings(){const me=S.me,mb=me.brand&&B(me.brand),v=S.myVer,ST
  openSheet(`<div class="sbar"><button class="back" data-close>‹ ${T("返回")}</button><span style="font-size:12px;color:var(--muted)">${T("设置")}</span></div>
  ${S.uid?`<h4 class="edh">${L("账号","Account")}</h4><div class="items"><div class="item"><div class="ihead"><span class="lab">${L("登录邮箱","Login email")}</span></div><div class="val">${esc(S.email)}</div></div>
  <div class="item"><div class="ihead"><span class="lab">${L("名称","Name")}</span></div><div class="val">${esc(me.name)}${badge(me.name)}</div></div>
- <div class="item"><div class="ihead"><span class="lab">${L("身份","Account type")}</span></div><div class="val">${me.role==="brand"?`${T("品牌方")}${mb?" · "+esc(mb.name):v&&v.new_brand?" · "+esc(v.new_brand):""}`:me.role==="service"?`${T("服务方")} · ${esc(T(me.svc))}`:esc(T(me.stage||"潜在加盟商"))}</div></div>
+ <div class="item"><div class="ihead"><span class="lab">${L("身份","Account type")}</span></div><div class="val">${me.role==="brand"?`${T("品牌方")}${mb?" · "+esc(mb.name):v&&v.new_brand?" · "+esc(v.new_brand):""}`:me.role==="service"?`${T("服务方")} · ${esc(T(me.svc))}`:esc(T(me.stage||"普通用户"))}</div></div>
  ${me.role!=="user"||v?`<div class="item"><div class="ihead"><span class="lab">${L("认证状态","Verification")}</span></div><div class="val">${me.verified?L("已认证","Verified"):v?ST[v.status]||v.status:L("未提交","Not submitted")}</div>${v&&!v.doc_path&&v.status==="pending"?`<label class="pick dark" style="align-self:flex-start;margin-top:6px">${L("上传认证材料","Upload document")}<input type="file" id="docup" accept="image/*,.pdf" hidden></label>`:v&&v.doc_path?`<small class="isub">${L("认证材料已上传","Document uploaded")}</small>`:""}</div>`:""}</div>
  <div class="dacts col" style="margin-top:14px"><button class="dm" data-logout="1">${T("退出登录")}</button></div>`:`<div class="logincard"><b>${L("还没有登录","Not logged in")}</b><button class="submit" data-onb="login">${T("登录")}</button></div>`}
  <h4 class="edh" style="margin-top:18px">${T("语言")} · Language</h4><div class="seg"><button data-lang="zh" aria-pressed="${S.lang!=="en"}">中文</button><button data-lang="en" aria-pressed="${S.lang==="en"}">English</button></div>
@@ -766,7 +767,7 @@ function onbHTML(step){const head=`<div class="onbh"><div class="logo">${T("商�
   <div class="onbalt"><button class="linkbtn" data-forgot="1">${T("忘记密码")}</button><button class="linkbtn" data-onb="0">${T("注册新账号")}</button></div>`;
  if(step==="mail")return head+`<div class="okbox"><div class="okc">✉</div><h1>${T("请查收确认邮件")}</h1><p class="lead">${T("确认链接已发到")} <b>${esc(S.pendEmail||T("你的邮箱"))}</b>${T("。点邮件里的链接后会回到商链并自动登录。")}${S.pendFile?T("认证材料可以登录后在「设置」里上传。"):""}</p><button class="dm" data-onb="login" style="padding:10px 18px">${T("已确认，去登录")}</button></div>`;
  if(step==="u")return head+`<h1>${T("欢迎")}</h1><form id="onbu" class="onbf"><label>${T("昵称")}<input type="text" id="un" maxlength="20" required placeholder="${T("比如：佛州小老板")}"></label>
-  <label>${T("你现在是")}<select id="ust">${["潜在加盟商","正在比较品牌","已是加盟商"].map(x=>`<option value="${x}">${T(x)}</option>`).join("")}</select></label>${credHTML()}<button class="submit" type="submit">${S.cloud?T("注册"):T("进入商链")}</button></form>`;
+  <label>${T("你现在是")}<select id="ust">${["普通用户","正在比较品牌","已是加盟商"].map(x=>`<option value="${x}">${T(x)}</option>`).join("")}</select></label>${credHTML()}<button class="submit" type="submit">${S.cloud?T("注册"):T("进入商链")}</button></form>`;
  if(step==="b")return head+`<h1>${T("品牌方认证")}</h1><p class="lead">${T("认领你的品牌主页。审核通过后，主页会显示品牌认证标志。")}</p>
   <form id="onbb" class="onbf"><div class="lbl">${T("选择你的品牌")}${pickerHTML("bsel","",true)}</div>
   <label>${T("联系人姓名")}<input type="text" id="bname" maxlength="30" required></label>
@@ -1055,7 +1056,7 @@ async function loadBrandPages(){
  S.edits={};(pages||[]).forEach(p=>{const e={};if(p.avatar_url)e.avatar=p.avatar_url;if(p.cover_url)e.cover=p.cover_url;if(p.tagline)e.tagline=p.tagline;if(p.intro)e.bio=p.intro;if(p.philosophy)e.philosophy=p.philosophy;S.edits[p.brand_id]=e});
  S.verBrands=(vb||[]).map(x=>x.brand_id).filter(Boolean)}
 
-function profToMe(p){return {name:p.name,role:p.role,verified:p.verified,admin:p.is_admin,stage:p.stage||"",region:p.region||"",intro:p.intro||"",interests:p.interests||[],avatar:p.avatar_url||undefined,cover:p.cover_url||undefined,brand:p.brand_id||null,svc:p.svc_type||"",org:p.org||"",tagline:p.tagline||"",specialties:p.specialties||[],services:p.services||[]}}
+function profToMe(p){return {name:p.name,role:p.role,verified:p.verified,admin:p.is_admin,stage:p.stage==="潜在加盟商"?"普通用户":p.stage||"",region:p.region||"",intro:p.intro||"",interests:p.interests||[],avatar:p.avatar_url||undefined,cover:p.cover_url||undefined,brand:p.brand_id||null,svc:p.svc_type||"",org:p.org||"",tagline:p.tagline||"",specialties:p.specialties||[],services:p.services||[]}}
 
 async function loadMe(user){
  S.uid=user.id;S.email=user.email||"";
