@@ -184,6 +184,10 @@ main{padding:12px 10px}
 .bsel select{font:inherit;font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 10px;min-height:34px}
 .bchip{font-size:13px;padding:6px 12px;white-space:nowrap;border-radius:999px;border:1px solid var(--line);background:var(--surface);min-height:34px}
 .bchip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qans{background:var(--surface);border-radius:14px;padding:12px 14px;margin:2px 0 10px;font-size:14px}
+.qans p{margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.qans b{font-weight:600;background:var(--chip);color:var(--gold);border-radius:999px;padding:3px 10px}
+.qans .sub{display:block;margin-top:8px;color:var(--muted);font-size:13px;line-height:1.55}
+.empty p{margin:10px 0 0}.qex{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}.qex button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
 .bcount{font-size:12px;color:var(--muted);margin:2px 0 6px}
 .bmore{width:100%;padding:12px;margin-top:8px;border-radius:10px;background:var(--surface);font-size:14px}
 .brow p i{font-style:normal;font-size:11.5px}.brow p i.up{color:#1E8E5A}.brow p i.down{color:#C0392B}
@@ -391,7 +395,7 @@ textarea{min-height:140px;resize:vertical;line-height:1.6}
       <div class="logo" id="ttl">商链 <small>BIZCHAIN</small></div>
       <button class="ticon" id="tact" hidden></button>
     </div>
-    <div class="search" id="sbox"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q" type="text" placeholder="搜品牌、FDD条款" aria-label="Search"></div>
+    <div class="search" id="sbox"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q" type="text" placeholder="搜品牌，或：20万以内的奶茶店" aria-label="Search"></div>
     <nav class="tabs" id="feedTabs" aria-label="Channels"></nav>
   </header>
   <main id="view"></main>
@@ -454,7 +458,7 @@ const EN={"商链":"BizChain","上一步":"Back","欢迎来到商链":"Welcome t
 "审核一般需要 1 到 3 个工作日，通过后主页和评论会显示认证标志。":"Review takes 1–3 business days. Once approved, your page and comments show a verified badge.","正式版里，审核一般需要 1 到 3 个工作日。演示版已自动通过。":"Review normally takes 1–3 business days. Auto-approved in the demo.","查看我的主页":"View my page",
 "律师":"Lawyer","商业地产":"Commercial real estate","会计":"Accountant","贷款":"Lender","加盟顾问":"Franchise consultant",
 "品牌库":"Brands","发现":"Discover","私信":"Messages","我的":"Me","推荐":"For you","投资人":"Investors","法规":"Regulation",
-"搜品牌、FDD条款":"Search brands, FDD terms","搜笔记、话题、品牌":"Search notes, topics, brands","搜聊天记录、联系人":"Search messages, contacts","搜索笔记":"Search notes","搜索聊天记录":"Search messages","设置":"Settings",
+"搜品牌，或：20万以内的奶茶店":"Try: bubble tea under $200K","搜笔记、话题、品牌":"Search notes, topics, brands","搜聊天记录、联系人":"Search messages, contacts","搜索笔记":"Search notes","搜索聊天记录":"Search messages","设置":"Settings",
 "全部":"All","餐饮":"Food","零售":"Retail","专业服务":"Professional","家居服务":"Home services","健康健身":"Fitness","教育艺术":"Education","汽车出行":"Auto","宠物服务":"Pets","住宿休闲":"Lodging","娱乐休闲":"Entertainment","活动服务":"Events","体育运动":"Sports",
 "加盟费":"Franchise fee","门店":"Units","投资起步":"Min. invest","权利金":"Royalty","费用":"Fees","收入":"Revenue","理念":"Philosophy","同类":"Similar","笔记":"Notes",
 "+ 关注":"+ Follow","已关注":"Following","编辑主页":"Edit page","编辑资料":"Edit profile","返回":"Back","品牌档案":"Brand profile","私信作者":"Message","评论":"Comments","发送":"Send","收藏":"Save","已收藏":"Saved","获赞":"Likes","赞过":"Liked",
@@ -502,7 +506,7 @@ function renderTop(){const n=S.nav,t=$("#tact"),sb=$("#sbox"),q=$("#q");
  else if(n==="me"){t.hidden=false;t.innerHTML=ICON_GEAR;t.setAttribute("aria-label",T("设置"));t.dataset.act="settings"}
  else{t.hidden=true;t.dataset.act=""}
  sb.hidden=!(n==="brands"||((n==="feed"||n==="msgs")&&S.searchOpen));
- q.placeholder=n==="msgs"?T("搜聊天记录、联系人"):n==="feed"?T("搜笔记、话题、品牌"):T("搜品牌、FDD条款")}
+ q.placeholder=n==="msgs"?T("搜聊天记录、联系人"):n==="feed"?T("搜笔记、话题、品牌"):T("搜品牌，或：20万以内的奶茶店")}
 const NAV_ICON={brands:'<path d="M4 5h6v14H4zM14 5h6v6h-6zM14 15h6v4h-6z"/>',feed:'<path d="M4 11l8-7 8 7v9H4z"/>',msgs:'<path d="M5 5h14v11H9l-4 3z"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>'};
 function renderNav(){$("#navin").innerHTML=navItems().map(([k,l])=>k==="compose"?`<button data-go="compose" class="plus" aria-label="${L("发布笔记","New note")}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`:`<button data-go="${k}" ${S.nav===k?'aria-current="page"':""}><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${S.nav===k?1.9:1.8}" stroke-linecap="round" stroke-linejoin="round">${NAV_ICON[k]}</svg><span>${l}</span></button>`).join("")}
 function render(){document.documentElement.lang=S.lang==="en"?"en":"zh-CN";document.title=S.lang==="en"?"BizChain":"商链 BizChain";renderTabs();renderTop();renderNav();
@@ -513,15 +517,16 @@ function render(){document.documentElement.lang=S.lang==="en"?"en":"zh-CN";docum
  else if(S.nav==="brands"){S.bsort=S.bsort||"units";S.binv=S.binv||"all";S.blimit=S.blimit||50;const cats=["全部","华人品牌","餐饮","零售","专业服务","家居服务","健康健身","教育艺术","汽车出行","宠物服务","住宿休闲","娱乐休闲","活动服务","体育运动"];
   const inC=(b,c)=>c==="全部"||b.cat===c||(c==="华人品牌"&&(b.tags||[]).includes(c));const n=c=>c==="全部"?BRANDS.length:BRANDS.filter(b=>inC(b,c)).length;
   let list=BRANDS.filter(b=>inC(b,S.brandCat)&&invOk(b)&&(!S.bfpr||b.has_fpr||/^有/.test(b.item19||"")));
-  if(q)list=list.filter(b=>(b.name+" "+b.cn+" "+(b.tagline||"")+" "+((b.en||{}).cn||"")+" "+((b.en||{}).tagline||"")+" "+(b.tags||[]).join(" ")+" "+((b.en||{}).tags||[]).join(" ")).toLowerCase().includes(q));
-  const SORT={units:(a,z)=>(z.units_total||0)-(a.units_total||0),fee:(a,z)=>nz(a.fee_low)-nz(z.fee_low),invest:(a,z)=>nz(a.invest_low)-nz(z.invest_low),growth:(a,z)=>gr(z)-gr(a)};
-  list.sort(SORT[S.bsort]||SORT.units);const total=list.length;list=list.slice(0,S.blimit).map(b=>B(b.id));
+  let qr=null;if(q){qr=searchBrands(BRANDS,S.q);const keep=new Set(qr.list);list=list.filter(b=>keep.has(b))}
+  const SORT={units:(a,z)=>(z.units_total||0)-(a.units_total||0),fee:(a,z)=>nz(a.fee_low)-nz(z.fee_low),invest:(a,z)=>nz(a.invest_low)-nz(z.invest_low),growth:(a,z)=>gr(z)-gr(a),added:(a,z)=>(z.units_change||0)-(a.units_change||0)};
+  const byInv=S.binv!=="all"||S.bsort==="invest"||!!(qr&&qr.q.on==="invest"&&(qr.q.min!=null||qr.q.max!=null||qr.q.cheap));
+  list.sort(SORT[S.bsort==="units"&&qr&&(qr.q.cheap?"invest":qr.q.growth?"added":"")||S.bsort]||SORT.units);const total=list.length,over=qr&&qr.q.max!=null&&qr.q.on==="invest"?list.filter(b=>b.invest_high!=null&&b.invest_high<=qr.q.max).length:null;list=list.slice(0,S.blimit).map(b=>B(b.id));
   v.innerHTML=`<div class="fwrap"><button class="farrow l" data-fscroll="-1" aria-label="${L("向左滑","Scroll left")}" hidden>‹</button><div class="filters" id="filters" role="group" aria-label="${L("行业分类","Categories")}">${cats.map(c=>`<button data-cat="${c}" aria-pressed="${S.brandCat===c}">${T(c)}<small>${n(c)}</small></button>`).join("")}</div><button class="farrow r" data-fscroll="1" aria-label="${L("向右滑","Scroll right")}">›</button></div>
   <div class="bbar"><label class="bsel"><span>${L("排序","Sort")}</span><select id="bsort">${[["units",L("门店最多","Most units")],["growth",L("增长最快","Fastest growing")],["fee",L("加盟费最低","Lowest fee")],["invest",L("投资最低","Lowest investment")]].map(([k,l])=>`<option value="${k}"${S.bsort===k?" selected":""}>${l}</option>`).join("")}</select></label>
   <label class="bsel"><span>${L("投资","Invest")}</span><select id="binv">${INV.map(([k,zh,en])=>`<option value="${k}"${S.binv===k?" selected":""}>${L(zh,en)}</option>`).join("")}</select></label>
   <button class="bchip" data-bfpr aria-pressed="${!!S.bfpr}">${L("有收入数据","Sales data")}</button></div>
-  <p class="bcount">${L(`共 ${total.toLocaleString()} 个品牌`,`${total.toLocaleString()} brands`)}</p>
-  <div class="blist">${list.map(b=>`<button class="brow" data-brand="${b.id}">${avHTML(b)}<span><h3>${esc(b.name)}</h3><p>${esc(b.cn)} · ${esc(b.units)} ${L("家","units")}${b.units_change?` <i class="${b.units_change>0?"up":"down"}">${b.units_change>0?"+":""}${b.units_change.toLocaleString()}</i>`:""}</p></span><span class="fig">${esc(shortFee(b.fee))}<small>${T("加盟费")}</small></span></button>`).join("")+(total>list.length?`<button class="bmore" data-bmore>${L(`显示更多（还有 ${(total-list.length).toLocaleString()} 个）`,`Show more (${(total-list.length).toLocaleString()} left)`)}</button>`:"")||`<div class="empty">${q?L("没有匹配的品牌","No matching brands"):L("「"+esc(S.brandCat)+"」还没有收录品牌","No brands in "+T(S.brandCat)+" yet")}</div>`}</div>
+  ${qr?searchNote(qr,total,over):""}<p class="bcount">${L(`共 ${total.toLocaleString()} 个品牌`,`${total.toLocaleString()} brands`)}</p>
+  <div class="blist">${list.map(b=>`<button class="brow" data-brand="${b.id}">${avHTML(b)}<span><h3>${esc(b.name)}</h3><p>${esc(b.cn)} · ${esc(b.units)} ${L("家","units")}${b.units_change?` <i class="${b.units_change>0?"up":"down"}">${b.units_change>0?"+":""}${b.units_change.toLocaleString()}</i>`:""}</p></span><span class="fig">${byInv&&b.invest_low!=null?`${esc(lowInvest(b.invest))}<small>${T("投资起步")}</small>`:`${esc(shortFee(b.fee))}<small>${T("加盟费")}</small>`}</span></button>`).join("")+(total>list.length?`<button class="bmore" data-bmore>${L(`显示更多（还有 ${(total-list.length).toLocaleString()} 个）`,`Show more (${(total-list.length).toLocaleString()} left)`)}</button>`:"")||`<div class="empty">${q?`${L("没有找到符合的品牌","No brands match")}${qr.q.max!=null||qr.q.min!=null||S.binv!=="all"||S.bfpr||S.brandCat!=="全部"?`<p>${L("可以放宽预算，或者去掉上面的筛选","Try a wider budget or clear the filters above")}</p>`:""}<p>${L("也可以这样搜","You can also search like this")}</p><div class="qex">${QEX().map(x=>`<button data-qx="${esc(x)}">${esc(x)}</button>`).join("")}</div>`:L("「"+esc(S.brandCat)+"」还没有收录品牌","No brands in "+T(S.brandCat)+" yet")}</div>`}</div>
   <p class="note">${L(`数据来源：加州、威斯康星、印第安纳、明尼苏达州政府备案的 FDD · 已收录 ${BRANDS.length} 个品牌`,`Source: FDDs filed with California, Wisconsin, Indiana and Minnesota · ${BRANDS.length} brands`)}</p>`;setupFilters()}
  else if(S.nav==="msgs"){let list=S.threads;if(q)list=list.filter(t=>(t.name+t.msgs.map(m=>m.t).join("")).toLowerCase().includes(q));
   v.innerHTML=list.length?`<div class="tlist">${list.map(t=>{const last=t.msgs[t.msgs.length-1];return `<button class="trow" data-thread="${t.id}"><span class="ava" style="background:${COLORS[t.c]}">${esc(uname(t.name)[0])}</span><span><b>${esc(uname(t.name))}</b>${badge(t.name,true)}${t.unread?'<i class="dot" aria-label="unread"></i>':""}<p>${last?(last.me?L("我：","You: "):"")+esc(S.lang==="en"&&last.en?last.en:last.t):(t.brand?L("咨询 ","About ")+esc(B(t.brand).name):L("还没有消息","No messages yet"))}</p></span><time>${esc(S.lang==="en"&&t.tEn?t.tEn:t.time)}</time></button>`}).join("")}</div><p class="note">${S.cloud?"":L("原型示例对话 · 消息目前只保存在本机浏览器","Sample conversations · messages are saved only in this browser")}</p>`:`<div class="empty">${S.cloud&&!S.uid?`${L("登录后可以查看私信。","Log in to see your messages.")}<br><br><button class="dm" data-onb="login">${T("登录")}</button>`:T("还没有私信。在笔记或品牌页点「私信」就能发起对话。")}</div>`}
@@ -533,6 +538,127 @@ function render(){document.documentElement.lang=S.lang==="en"?"en":"zh-CN";docum
 const INV=[["all","投资不限","Any budget"],["lt100","10 万美元以下","Under $100K"],["100-250","10–25 万美元","$100K–$250K"],["250-500","25–50 万美元","$250K–$500K"],["500-1m","50–100 万美元","$500K–$1M"],["gt1m","100 万美元以上","Over $1M"]];
 const INVR={lt100:[0,1e5],"100-250":[1e5,2.5e5],"250-500":[2.5e5,5e5],"500-1m":[5e5,1e6],gt1m:[1e6,1e12]};
 const nz=v=>v==null?1e12:v,gr=b=>b.units_change==null||!b.units_total?-1e9:b.units_change/Math.max(1,b.units_total-b.units_change);
+// ───────── Brand search ─────────
+// Understands a plain sentence such as 「20万以内的奶茶店」 or "coffee under 300k with sales data".
+// Everything runs on the brand list already in the page: no AI, no request, no cost.
+// parseQuery() turns the text into conditions; searchBrands() applies them.
+
+// One line = words that mean the same thing. Chinese words match anywhere; English ones match at the start of a word ("$" at the end = whole word only).
+const SYN=[
+ ["奶茶","Bubble tea",["珍珠奶茶","奶茶","波霸","手摇茶"],["bubble tea","boba","milk tea","pearl tea"]],
+ ["茶饮","Tea drinks",["茶饮","水果茶","果茶"],["tea$","teas$","boba"]],
+ ["咖啡","Coffee",["咖啡馆","咖啡厅","咖啡"],["coffee","espresso"]],
+ ["火锅","Hot pot",["火锅"],["hot pot","hotpot"]],
+ ["麻辣烫","Malatang",["麻辣烫","冒菜"],["malatang"]],
+ ["炸鸡","Fried chicken",["炸鸡","炸鸡排"],["fried chicken"]],
+ ["鸡翅","Chicken wings",["鸡翅"],["chicken wing","wings$"]],
+ ["披萨","Pizza",["披萨","比萨","匹萨"],["pizza"]],
+ ["汉堡","Burgers",["汉堡"],["burger","hamburger"]],
+ ["寿司","Sushi",["寿司"],["sushi"]],
+ ["面食","Noodles",["拉面","面馆","面食","米粉","河粉","牛肉面"],["ramen","noodle","pho$"]],
+ ["中餐","Chinese food",["中餐馆","中餐","中式","中国菜"],["chinese food","chinese restaurant","chinese cuisine","chinese fast","chinese kitchen","chinese-","dim sum"]],
+ ["韩餐","Korean food",["韩餐","韩式","韩国"],["korean"]],
+ ["日料","Japanese food",["日料","日式","日本料理","日本"],["japanese"]],
+ ["烧烤","Barbecue",["烧烤","烤肉"],["bbq","barbecue","barbeque"]],
+ ["冰淇淋","Ice cream",["冰淇淋","冰激凌","雪糕","冰沙"],["ice cream","gelato","frozen yogurt","frozen custard"]],
+ ["甜品","Desserts",["甜品","甜点"],["dessert"]],
+ ["烘焙","Bakery",["烘焙","面包","蛋糕","甜甜圈"],["bakery","bakeries","bread","cake","donut","doughnut"]],
+ ["果昔","Smoothies",["果昔","奶昔","果汁"],["smoothie","shake","juice"]],
+ ["健身","Fitness",["健身房","健身"],["gym","fitness"]],
+ ["瑜伽","Yoga",["瑜伽"],["yoga"]],
+ ["普拉提","Pilates",["普拉提"],["pilates"]],
+ ["美甲","Nails",["美甲"],["nail salon","nail spa","nails$","nail$"]],
+ ["理发美发","Hair",["理发","美发","剪发","快剪","发廊"],["hair","barber","salon$"]],
+ ["按摩","Massage",["按摩","推拿"],["massage"]],
+ ["宠物","Pets",["宠物","遛狗","狗狗"],["pet$","pets$","dog$","dogs$","doggy"]],
+ ["养老护理","Senior care",["养老","居家护理","老人护理","老人"],["senior care","senior","home care","in-home care","elder"]],
+ ["清洁","Cleaning",["清洁","保洁","打扫"],["cleaning","cleaner","maid"]],
+ ["洗车","Car wash",["洗车"],["car wash"]],
+ ["洗衣","Laundry",["洗衣","干洗"],["laundr","dry clean"]],
+ ["托育早教","Childcare",["托育","早教","幼儿园","托儿","日托","幼儿"],["childcare","child care","preschool","daycare","day care","early learning","early education"]],
+ ["辅导","Tutoring",["补习","辅导","家教","数学"],["tutor","math"]],
+ ["装修","Remodeling",["装修","翻新","改造"],["remodel","renovat"]],
+ ["搬家","Moving",["搬家"],["moving","movers"]],
+ ["酒店","Hotels",["酒店","旅馆","宾馆"],["hotel","motel","inn$"]],
+ ["便利店","Convenience stores",["便利店"],["convenience"]],
+ ["房地产","Real estate",["房地产","房产","地产"],["real estate","realty"]],
+ ["草坪园艺","Lawn care",["草坪","园艺"],["lawn","landscap"]],
+ ["刷漆","Painting",["刷漆","粉刷","油漆"],["painting","painter"]],
+];
+// Words that are really one of the app's own categories
+const CATW=[["餐饮",["餐饮","餐厅","饭店","餐馆","小吃","吃的"],["restaurant","food"]],["零售",["零售"],["retail"]],["家居服务",["家居服务","上门服务"],["home service"]],["健康健身",["健康"],["health"]],["教育艺术",["教育","培训"],["education"]],["汽车出行",["汽车","修车"],["auto$","automotive","car repair"]],["专业服务",["专业服务"],["business service"]],["美容美发",["美容"],["beauty"]]];
+const ZHFILL=/请问|有没有|有哪些|哪些|哪个|哪家|什么样|什么|怎么|可以|能不能|能够|适合|推荐|帮我|我想|想要|想|我有|我|现在|美国|大概|左右|预算|投资额|总投资|投资|资金|本钱|做个|做|开个|开一家|开|加盟店|加盟费|加盟|品牌|牌子|连锁|公司|门店|店面|铺面|店铺|上门|生意|项目|选择|好的|比较好|好|能|找|看看|看|搜|的|了|吗|呢|吧|啊|店|家|个|一下|差在哪|差别|区别|对比|比较/g;
+const ENFILL=new Set("a an the of in on for to with and or i me my we you can could what which who that is are be do does have has got want need looking look find show open start opening starting buy own franchise franchises franchising brand brands business businesses shop shops store stores chain chains company concept option options idea ideas good best top some any all please budget invest investment investing total around about usd dollars dollar us u.s usa from vs versus compare between difference place places".split(" "));
+const isHan=s=>/[\u3400-\u9fff]/.test(s);
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+const enRe=w=>new RegExp("(^|[^a-z0-9])"+reEsc(w.replace(/\$$/,""))+(w.endsWith("$")?"(?![a-z0-9])":""));
+SYN.forEach(g=>{g.re=new RegExp(g[2].map(reEsc).join("|")+"|"+g[3].map(w=>enRe(w).source).join("|"))});
+
+// Traditional characters that show up in searches → the simplified ones used in the data
+const TRAD="萬万內内華华開开園园館馆廳厅飲饮麥麦當当勞劳漢汉堡堡壽寿薩萨雞鸡麵面燒烧館馆寵宠養养護护潔洁車车發发輔辅導导裝装搬搬臺台灣湾貢贡費费資资預预業业數数據据長长過过這这個个餐餐廠厂烘烘燙烫鍋锅點点國国韓韩療疗務务產产導导賣卖買买嗎吗麼么們们選选擇择";
+const TMAP={};for(let i=0;i<TRAD.length;i+=2)TMAP[TRAD[i]]=TRAD[i+1];
+const simp=s=>s.replace(/[\u4e00-\u9fff]/g,c=>TMAP[c]||c);
+function zhNum(s){const D={"一":1,"二":2,"两":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9};let t=0,c=0;for(const x of s){if(D[x])c=D[x];else if(x==="十"){t+=(c||1)*10;c=0}else if(x==="百"){t+=(c||1)*100;c=0}}return t+c}
+const mult=u=>!u?1:/万|w/.test(u)?1e4:/^(k|thousand|千)/.test(u)?1e3:1e6;
+
+function parseQuery(raw){
+ let q=" "+simp(String(raw||"")).toLowerCase().replace(/[\uff01-\uff5e]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).replace(/[？。！，、；：「」『』“”"?!;]/g," ").replace(/(\d),(?=\d{3})/g,"$1")+" ";
+ const r={groups:[],terms:[],min:null,max:null,on:"invest"};
+ q=q.replace(/([一二两三四五六七八九十百]+)(?=\s*万)/g,m=>zhNum(m));
+ const N="\\$?\\s*(\\d+(?:\\.\\d+)?)\\s*",U="(万|w(?![a-z])|k(?![a-z])|thousand|千|m(?![a-z])|mil(?:lion)?(?![a-z]))",CUR="\\s*(?:美元|美金|刀|块钱|块|元|usd|dollars?|bucks)?";
+ if(/加盟费|franchise fee/.test(q)&&/\d/.test(q)){r.on="fee";q=q.replace(/加盟费|franchise fees?/g," ")}
+ const range=new RegExp(N+U+"?"+CUR+"\\s*(?:-|–|—|~|到|至|to|and)\\s*"+N+U+CUR);
+ let m=q.match(range);
+ if(m){const u=m[2]||m[4];r.min=m[1]*mult(u);r.max=m[3]*mult(m[4]);if(r.min>r.max)[r.min,r.max]=[r.max,r.min];q=q.replace(m[0]," ")}
+ else{
+  m=q.match(new RegExp("(under|below|less than|up to|within|at most|max(?:imum)?|不到|低于|少于|不超过|最多|over|above|more than|at least|超过|高于|至少|min(?:imum)?)?\\s*(?:"+N+U+"|\\$\\s*(\\d{4,})|(?:^|\\s)(\\d{5,})(?=\\s|美|刀|元|以))"+CUR+"\\s*(以内|以下|之内|以里|内|or less|or under|以上|起步|起|or more|\\+)?"));
+  if(m){const v=m[2]?m[2]*mult(m[3]):+(m[4]||m[5]);
+   if(/^(over|above|more|at least|超过|高于|至少|min)/.test(m[1]||"")||/^(以上|起|or more|\+)/.test(m[6]||""))r.min=v;else r.max=v;q=q.replace(m[0]," ")}}
+ if(r.min==null&&r.max==null)r.on="invest";
+ const eat=(re,k)=>{if(re.test(q)){r[k]=true;q=q.replace(re," ")}};
+ eat(/华人创立|华人创办|华人品牌|华人|华裔|chinese[- ](owned|heritage|founded|american)( brands?)?|asian[- ]owned/g,"huaren");
+ eat(/(公布|披露|公开|有)?(了|过)?(门店)?(收入数据|营业额|销售数据|销售额|收入|营收)|(with |have |disclos\w* |publish\w* )?(sales data|revenue|item 19|sales figures|earnings)( data)?/g,"fpr");
+ eat(/(增长|扩张|发展|开店|涨)(得)?(最快|很快|快)|正在增长|在增长|(fastest|fast)[- ]growing|growing/g,"growth");
+ eat(/最便宜|便宜|最低|低成本|门槛低|cheapest|cheap|lowest cost|low[- ]cost|affordable/g,"cheap");
+ SYN.forEach(g=>{let hit=false;[...g[2]].sort((a,b)=>b.length-a.length).forEach(w=>{if(q.includes(w)){hit=true;q=q.split(w).join(" ")}});[...g[3]].sort((a,b)=>b.length-a.length).forEach(w=>{const x=enRe(w);if(x.test(q)){hit=true;q=q.replace(new RegExp(x.source+"[a-z]*","g")," ")}});if(hit)r.groups.push(g)});
+ CATW.forEach(([c,z,e])=>{let hit=false;z.forEach(w=>{if(q.includes(w)){hit=true;q=q.split(w).join(" ")}});e.forEach(w=>{const x=enRe(w);if(x.test(q)){hit=true;q=q.replace(new RegExp(x.source+"[a-z]*","g")," ")}});if(hit&&!r.cat)r.cat=c});
+ r.or=/[和跟与]|或者|还是|\bor\b|\bvs\b|\bversus\b|\band\b/.test(q);
+ q=q.replace(/[和跟与或]|或者|还是/g," ");
+ r.terms=q.split(/\s+/).flatMap(w=>isHan(w)?w.replace(ZHFILL," ").split(/\s+/):ENFILL.has(w)?[]:[w]).filter(w=>w&&(w.length>1||isHan(w)));
+ r.cond=r.min!=null||r.max!=null||!!(r.huaren||r.fpr||r.growth||r.cheap||r.cat);
+ return r}
+
+function hay(b){if(b._h)return b._h;const e=b.en||{};const h=[b.name,b.cn,b.tagline,(b.tags||[]).join(" "),e.name,e.cn,e.tagline,(e.tags||[]).join(" ")].filter(Boolean).join(" ").toLowerCase();try{Object.defineProperty(b,"_h",{value:h,enumerable:false})}catch(_){ }return h}
+const flat=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\u3400-\u9fff]/g,"");
+
+// Returns {list, q, dropped} — dropped = words no brand matches, so the page can say they were left out
+function searchBrands(brands,raw){
+ const text=simp(raw).trim().toLowerCase(),p=parseQuery(raw),fq=flat(text);
+ const byName=b=>fq.length>1&&!(p.groups.length&&fq.length<5&&!isHan(fq))&&(flat(b.name.toLowerCase()).includes(fq)||flat((b.cn||"").toLowerCase()).includes(fq));
+ const hasT=(b,t)=>isHan(t)?hay(b).includes(t):enRe(t).test(hay(b))||(t.length>2&&flat(b.name.toLowerCase()).includes(flat(t)||"\u0000"));
+ const dropped=p.terms.filter(t=>!brands.some(b=>hasT(b,t))),terms=p.terms.filter(t=>!dropped.includes(t));
+ const tests=[...p.groups.map(g=>b=>g.re.test(hay(b))),...terms.map(t=>b=>hasT(b,t))];
+ const base=brands.filter(b=>{const lo=p.on==="fee"?b.fee_low:b.invest_low;
+  if(p.max!=null&&!(lo!=null&&lo<=p.max))return false;if(p.min!=null&&!(lo!=null&&lo>=p.min))return false;
+  if(p.huaren&&!(b.tags||[]).includes("华人品牌"))return false;if(p.fpr&&!(b.has_fpr||/^有/.test(b.item19||"")))return false;
+  if(p.growth&&!(b.units_change>0))return false;return !p.cat||b.cat===p.cat});
+ let list=[];
+ if(tests.length){list=base.filter(b=>tests.every(f=>f(b)));if((!list.length||p.or)&&tests.length>1)list=base.filter(b=>tests.some(f=>f(b)))}
+ else if(p.cond)list=base;
+ if(fq.length>1){const seen=new Set(list);const nm=brands.filter(b=>!seen.has(b)&&byName(b));list=nm.concat(list)}
+ if(!list.length&&!p.cond&&!p.groups.length)list=brands.filter(b=>hay(b).includes(text));
+ return {list,q:p,dropped}}
+
+const QEX=()=>S.lang==="en"?["bubble tea under $200K","growing coffee brands","Chinese-owned brands with sales data"]:["20万以内的奶茶店","在增长的咖啡品牌","华人品牌有收入数据"];
+const money=n=>S.lang==="en"?(n>=1e6?"$"+(n/1e6).toLocaleString("en-US",{maximumFractionDigits:2})+"M":"$"+(n/1e3).toLocaleString("en-US",{maximumFractionDigits:1})+"K"):"$"+(n>=1e4?(n/1e4).toLocaleString("en-US",{maximumFractionDigits:1})+"万":n.toLocaleString());
+// One line above the results: what the search understood, and what the budget figure means
+function searchNote(r,total,within){const q=r.q,c=[],en=S.lang==="en";q.groups.forEach(g=>c.push(L(g[0],g[1])));q.terms.filter(t=>!r.dropped.includes(t)).forEach(t=>c.push(t));if(q.cat)c.push(T(q.cat));if(q.huaren)c.push(T("华人品牌"));
+ const w=q.on==="fee"?L("加盟费","Franchise fee"):L("起步投资","Min. investment");
+ if(q.min!=null&&q.max!=null)c.push(`${w} ${money(q.min)}–${money(q.max)}`);else if(q.max!=null)c.push(en?`${w} up to ${money(q.max)}`:`${w} ${money(q.max)}以内`);else if(q.min!=null)c.push(en?`${w} from ${money(q.min)}`:`${w} ${money(q.min)}以上`);
+ if(q.fpr)c.push(L("有收入数据","Sales data"));if(q.growth)c.push(L("门店在增长","Adding units"));if(q.cheap)c.push(L("投资从低到高","Lowest investment first"));
+ if(!c.length||!q.cond&&!r.dropped.length&&q.groups.length+q.terms.length<2)return "";
+ const sub=!total||within==null?"":en?`These are the lowest amounts in each FDD, and the real cost can be higher. ${within?`For ${within.toLocaleString()} of the ${total.toLocaleString()}, even the high end fits this budget.`:"None of them fits this budget at the high end."}`:`起步投资是 FDD 里写的最低额，实际可能更高。这 ${total.toLocaleString()} 个里，${within?`有 ${within.toLocaleString()} 个连最高额也在预算内`:"没有一个的最高额在预算内"}。`;
+ return `<div class="qans"><p>${L("按这些条件找","Searching for")} ${c.map(x=>`<b>${esc(x)}</b>`).join("")}</p>${sub?`<p class="sub">${sub}</p>`:""}${r.dropped.length?`<p class="sub">${L("没认出：","Not recognized: ")}${esc(r.dropped.join(L("、",", ")))}</p>`:""}</div>`}
 function invOk(b){const r=INVR[S.binv];if(!r)return true;const lo=b.invest_low;return lo!=null&&lo>=r[0]&&lo<r[1]}
 document.addEventListener("change",e=>{const t=e.target;if(t.id==="bsort"){S.bsort=t.value;S.blimit=50;render()}else if(t.id==="binv"){S.binv=t.value;S.blimit=50;render()}});
 function pendBar(){if(!S.cloud||!S.myVer||S.me.verified)return "";const st=S.myVer.status;
@@ -912,6 +1038,7 @@ document.addEventListener("click",async e=>{const t=e.target.closest("button");i
  if(d.onb){if($("#onb").hidden)S.onbBack=true;openOnb(d.onb);return}
  if(d.onbdone){finishOnb();return}
  if(d.lang){setLang(d.lang);if(!$("#onb").hidden&&S.onbStep==="lang"){render();openOnb("0")}else{render();if(!$("#sheet").hidden)openSettings()}return}
+ if(d.qx){S.q=d.qx;$("#q").value=d.qx;S.blimit=50;S.brandCat="全部";S.binv="all";S.bfpr=false;render();window.scrollTo(0,0);return}
  if(d.onbcancel){S.onbBack=false;S.onbWhy="";$("#onb").hidden=true;return}
  if(d.resend){resendFlow();return}
  if(d.onbskip){S.onbBack=false;S.onb=true;try{localStorage.setItem("bc-onb","1")}catch(e){}$("#onb").hidden=true;S.nav="brands";render();return}
