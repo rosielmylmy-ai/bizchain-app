@@ -826,7 +826,7 @@ function userPageHTML(){const me=S.me,mine=myPosts(),likes=mine.reduce((a,p)=>a+
  return `<div class="bpage"><section class="prof">
  <div class="pcover" style="${me.cover?`background-image:url('${me.cover}')`:`background:linear-gradient(135deg,${PALE[1]},${PALE[3]})`}"></div>
  <div class="prow">${meAv("pav")}
-  <div class="pid"><h2>${esc(uname(me.name))}</h2><p>${me.pendingBrand?`${esc(me.pendingBrand)} · ${L("品牌入驻审核中","Brand under review")}`:esc(T(me.stage||"普通用户"))}${me.region?` · ${esc(me.region)}`:""}</p></div>
+  <div class="pid"><h2>${esc(uname(me.name))}</h2><p>${me.pendingBrand?`${esc(me.pendingBrand)} · ${L("品牌入驻审核中","Brand under review")}`:[me.stage&&me.stage!=="普通用户"?esc(T(me.stage)):"",me.region?esc(me.region):""].filter(Boolean).join(" · ")}</p></div>
   <button class="follow" data-uedit="1">${T("编辑资料")}</button></div>
  <div class="pstats ps3"><div><b>${mine.length}</b><span>${T("笔记")}</span></div><div><b>${likes}</b><span>${T("获赞")}</span></div><div><b>${S.threads.length}</b><span>${T("私信")}</span></div></div>
  <div class="pbio">${esc(me.intro||L("还没有写简介。介绍一下你的背景、预算范围或想了解的品类，品牌方和服务方更容易找到你。","No bio yet. Share your background, budget or the categories you're exploring so brands and pros can find you."))}</div>
@@ -1010,11 +1010,13 @@ function openPost(id){const p=posts().find(x=>x.id===id),b=p.brand&&B(p.brand);
  <button class="pact" data-tocmt="1" aria-label="${T("评论")}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 5h14v11H9l-4 3z"/></svg><span>${commentsFor(id).length||L("评论","Comment")}</span></button></div>`)}
 
 const CHS=["投资人","品牌方","法规"];
-// The channel follows the account: only a verified brand posts as 品牌方, only a verified pro (or an admin) may pick 法规. SQL 024 enforces the same.
-function postChs(ed){const me=S.me,ok=!S.cloud||me.verified,l=me.admin?CHS:me.role==="brand"&&ok?["品牌方"]:me.role==="service"&&ok?["投资人","法规"]:["投资人"];return ed&&!l.includes(ed.ch)?[ed.ch]:l}
-function chRow(chs){const me=S.me,wait=S.cloud&&!me.verified&&me.role==="brand";
- return chs.length>1?`<div class="row"><span>${L("频道","Channel")}</span><span class="chips">${chs.map(x=>`<button type="button" data-cch="${x}" aria-pressed="${x===S.cch}">${T(x)}</button>`).join("")}</span><input type="hidden" id="fch" value="${S.cch}"></div>`
- :`<div class="row"><span>${L("发布到","Posts to")}</span><span class="chto"><b>${T(S.cch)}</b><small>${wait?L("品牌认证通过后，会自动发到「品牌方」","Moves to Brand once your brand is verified"):S.cch==="品牌方"?L("✓ 品牌认证账号","✓ Verified brand account"):L("按账号身份自动选择","Set by your account type")}</small></span><input type="hidden" id="fch" value="${S.cch}"></div>`}
+// The channel follows the account: only a verified brand posts as 品牌方, a verified pro picks 投资人 or 法规, and ordinary accounts have no channel (""): their notes show under 推荐 only. SQL 024 + 027 enforce the same.
+function postChs(ed){const me=S.me,ok=!S.cloud||me.verified,l=me.admin?CHS:me.role==="brand"&&ok?["品牌方"]:me.role==="service"&&ok?["投资人","法规"]:[""];return ed&&!l.includes(ed.ch)?[ed.ch]:l}
+function chRow(chs){const me=S.me,inp=`<input type="hidden" id="fch" value="${S.cch}">`,row=(t,s)=>`<div class="row"><span>${L("发布到","Posts to")}</span><span class="chto">${t?`<b>${t}</b>`:""}<small>${s}</small></span>${inp}</div>`;
+ if(chs.length>1)return `<div class="row"><span>${L("频道","Channel")}</span><span class="chips">${chs.map(x=>`<button type="button" data-cch="${x}" aria-pressed="${x===S.cch}">${T(x)}</button>`).join("")}</span>${inp}</div>`;
+ if(me.role==="brand"&&(!S.cloud||me.verified)&&S.cch)return row(T(S.cch),S.cch==="品牌方"?L("✓ 品牌认证账号","✓ Verified brand account"):"");
+ if(me.role==="brand")return row("",L("品牌认证通过后，笔记会发到「品牌方」","Notes go to Brand once your brand is verified"));
+ return inp}
 function cimgsHTML(){const a=S.cimgs||[];
  if(!a.length){const tx=(($("#fc")||{}).value||"").trim()||L("封面大字","Cover text");
   return `<button type="button" class="tcard" data-cfocus="1" style="background:${PALE[S.color%6]}" aria-label="${L("编辑文字封面","Edit text cover")}">${esc(tx)}<span class="c1">${L("点我改文字","Tap to edit")}</span></button><button type="button" class="add" data-cadd="1"><b>+</b>${L("添加照片","Add photos")}</button>`}
