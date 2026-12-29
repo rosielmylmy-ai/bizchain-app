@@ -274,6 +274,13 @@ main{padding:12px 10px}
 .roles button:hover{border-color:var(--gold)}.roles b{font-size:17px}.roles span{color:var(--muted);font-size:13.5px}
 .roles em{position:absolute;top:16px;right:14px;font-style:normal}
 .onbf{display:flex;flex-direction:column;gap:14px}
+.onbmsg{margin:0;padding:11px 14px;border-radius:12px;font-size:14.5px;line-height:1.5;background:color-mix(in srgb,var(--gold) 12%,var(--bg));color:var(--ink);border:1px solid var(--gold)}
+.onbmsg.ok{background:var(--goodbg);border-color:var(--good)}
+.onbmsg .linkbtn{text-decoration:underline;padding:0 0 0 6px}
+.onbwhy{margin:-8px auto 18px;font-size:15px;line-height:1.55}
+.skipb{display:block;width:100%;min-height:50px;margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-size:16px;font-weight:600}
+.skipb:hover{border-color:var(--gold)}
+.onbh .back,.onbalt .linkbtn{min-height:44px}
 .okbox{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding-top:40px}
 .okc{width:64px;height:64px;border-radius:50%;background:var(--goodbg);color:var(--good);display:grid;place-items:center;font-size:30px;font-weight:700}
 .okbox .submit{align-self:stretch;margin-top:12px}
@@ -317,7 +324,7 @@ textarea{min-height:140px;resize:vertical;line-height:1.6}
 .swatches button{width:30px;height:30px;border-radius:8px;border:2px solid transparent}
 .swatches button[aria-pressed="true"]{border-color:var(--ink)}
 .submit{background:var(--seal);color:#fff;border-radius:10px;padding:12px;font-weight:700}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:13px;z-index:20}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:13px;z-index:40}
 .me{background:var(--surface);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
 .me h2{margin:0;font-family:var(--display);font-size:20px}
 .empty{color:var(--muted);text-align:center;padding:40px 10px;font-size:13.5px}
@@ -759,7 +766,7 @@ function openCloudSettings(){const me=S.me,mb=me.brand&&B(me.brand),v=S.myVer,ST
  <h4 class="edh" style="margin-top:18px">${L("语言 · Language","Language")}</h4><div class="seg"><button data-lang="zh" aria-pressed="${S.lang!=="en"}">中文</button><button data-lang="en" aria-pressed="${S.lang==="en"}">English</button></div>
  <p class="warn">${L("商链 · 数据来自各州备案的 FDD，仅供参考。","BizChain · Data from state-filed FDDs, for reference only.")}</p>`);
  const du=$("#docup");if(du)du.addEventListener("change",e=>{const f=e.target.files[0];if(f)cUploadDoc(f)})}
-function onbHTML(step){const head=`<div class="onbh"><div class="logo">${S.lang==="en"?"BizChain":`${T("商链")} <small>BIZCHAIN</small>`}</div>${step!=="lang"?`<button class="back" data-onb="${step==="0"?"lang":"0"}">‹ ${T("上一步")}</button>`:""}</div>`;
+function onbHTML(step){const head=`<div class="onbh"><div class="logo">${S.lang==="en"?"BizChain":`${T("商链")} <small>BIZCHAIN</small>`}</div>${step!=="lang"?((step==="0"||step==="login")&&S.onbBack?`<button class="back" data-onbcancel="1">✕ ${L("关闭","Close")}</button>`:`<button class="back" data-onb="${step==="0"?"lang":"0"}">‹ ${T("上一步")}</button>`):""}</div>`;
  if(step==="lang")return head+`<h1>选择语言<br><span class="h1en">Choose your language</span></h1>
   <div class="roles"><button data-lang="zh"><b>中文</b><span>界面使用简体中文</span></button><button data-lang="en"><b>English</b><span>Use the app in English</span></button></div>
   <p class="lead" style="margin-top:18px">以后可以在「设置」里随时切换 · You can switch anytime in Settings</p>`;
@@ -767,12 +774,12 @@ function onbHTML(step){const head=`<div class="onbh"><div class="logo">${S.lang=
   <div class="roles"><button data-onb="u"><b>${T("普通用户")}</b><span>${T("查品牌、看 FDD、找律师和地产经纪")}</span></button>
   <button data-onb="b"><b>${T("品牌方")}</b><span>${T("展示品牌、认证主页、对接加盟商")}</span><em class="vb brand">✓ ${T("品牌认证")}</em></button>
   <button data-onb="s"><b>${T("服务方")}</b><span>${T("律师、商业地产、会计、贷款、加盟顾问")}</span><em class="vb svc">✓ ${T("服务认证")}</em></button></div>
-  ${S.cloud?`<div class="onbalt"><button class="linkbtn" data-onb="login">${T("已有账号？登录")}</button><button class="linkbtn" data-onbskip="1">${T("先随便看看")}</button></div>`:""}`;
- if(step==="login")return head+`<h1>${T("登录")}</h1><form id="onbl" class="onbf"><label>${T("邮箱")}<input type="email" id="lem" required autocomplete="email"></label><label>${T("密码")}<input type="password" id="lpw" required autocomplete="current-password"></label><button class="submit" type="submit">${T("登录")}</button></form>
+  ${S.cloud?`<button class="skipb" data-onbskip="1">${L("先看看品牌，不注册","Browse brands without an account")}</button><div class="onbalt" style="justify-content:center"><button class="linkbtn" data-onb="login">${T("已有账号？登录")}</button></div>`:""}`;
+ if(step==="login")return head+`<h1>${T("登录")}</h1>${S.onbWhy?`<p class="onbwhy">${esc(S.onbWhy)}</p>`:""}<form id="onbl" class="onbf"><label>${T("邮箱")}<input type="email" id="lem" required autocomplete="email"></label><label>${T("密码")}<input type="password" id="lpw" required autocomplete="current-password"></label><button class="submit" type="submit">${T("登录")}</button></form>
   <div class="onbalt"><button class="linkbtn" data-forgot="1">${T("忘记密码")}</button><button class="linkbtn" data-onb="0">${T("注册新账号")}</button></div>`;
- if(step==="mail")return head+`<div class="okbox"><div class="okc">✉</div><h1>${T("请查收确认邮件")}</h1><p class="lead">${T("确认链接已发到")} <b>${esc(S.pendEmail||T("你的邮箱"))}</b>${T("。点邮件里的链接后会回到商链并自动登录。")}${S.pendFile?T("认证材料可以登录后在「设置」里上传。"):""}</p><button class="dm" data-onb="login" style="padding:10px 18px">${T("已确认，去登录")}</button></div>`;
+ if(step==="mail")return head+`<div class="okbox"><div class="okc">✉</div><h1>${T("请查收确认邮件")}</h1><p class="lead">${T("确认链接已发到")} <b>${esc(S.pendEmail||T("你的邮箱"))}</b>${T("。点邮件里的链接后会回到商链并自动登录。")}${S.pendFile?T("认证材料可以登录后在「设置」里上传。"):""}</p><button class="submit" data-onb="login">${T("已确认，去登录")}</button><p class="lead" style="margin:16px 0 0">${L("没收到？先看看垃圾邮件。","Didn’t get it? Check your spam folder.")} <button class="linkbtn" data-resend="1" style="min-height:44px">${L("重新发送","Send again")}</button></p><button class="linkbtn" data-onbskip="1" style="min-height:44px">${L("先看看品牌","Browse brands meanwhile")}</button></div>`;
  if(step==="u")return head+`<h1>${T("欢迎")}</h1><form id="onbu" class="onbf"><label>${T("昵称")}<input type="text" id="un" maxlength="20" required placeholder="${T("比如：佛州小老板")}"></label>
-  <label>${T("你现在是")}<select id="ust">${["普通用户","正在比较品牌","已是加盟商"].map(x=>`<option value="${x}">${T(x)}</option>`).join("")}</select></label>${credHTML()}<button class="submit" type="submit">${S.cloud?T("注册"):T("进入商链")}</button></form>`;
+  <label>${L("你现在到哪一步了","Where are you now?")}<select id="ust">${["普通用户","正在比较品牌","已是加盟商"].map(x=>`<option value="${x}">${x==="普通用户"?L("先了解一下","Just exploring"):T(x)}</option>`).join("")}</select></label>${credHTML()}<button class="submit" type="submit">${S.cloud?T("注册"):T("进入商链")}</button></form>`;
  if(step==="b")return head+`<h1>${T("品牌方认证")}</h1><p class="lead">${T("认领你的品牌主页。审核通过后，主页会显示品牌认证标志。")}</p>
   <form id="onbb" class="onbf"><div class="lbl">${T("选择你的品牌")}${pickerHTML("bsel","",true)}</div>
   <label>${T("联系人姓名")}<input type="text" id="bname" maxlength="30" required></label>
@@ -788,8 +795,12 @@ function onbHTML(step){const head=`<div class="onbh"><div class="logo">${S.lang=
  if(step==="ok")return head+`<div class="okbox"><div class="okc">✓</div><h1>${T("认证已提交")}</h1><p class="lead">${S.me.pendingBrand||(S.myVer&&S.myVer.new_brand)?T("这个品牌还不在品牌库里，我们会先核对它的 FDD，再开通品牌主页。"):(S.cloud?T("审核一般需要 1 到 3 个工作日，通过后主页和评论会显示认证标志。"):T("正式版里，审核一般需要 1 到 3 个工作日。演示版已自动通过。"))}</p><button class="submit" data-onbdone="1">${T("查看我的主页")}</button></div>`}
 function setLang(l){S.lang=l;document.documentElement.lang=l==="en"?"en":"zh-CN";try{localStorage.setItem("bc-lang",l)}catch(e){}
  if(typeof sb!=="undefined"&&sb&&S.uid)sb.from("profiles").update({lang:l}).eq("id",S.uid).then(()=>{})}
-function openOnb(step){if((!step||step==="0")&&!S.lang)step="lang";S.onbStep=step||"0";$("#onb").innerHTML=onbHTML(S.onbStep);$("#onb").hidden=false;$("#onb").scrollTop=0}
-function finishOnb(){S.onb=true;persist();$("#onb").hidden=true;S.nav=S.me.role==="user"?"brands":"me";render();window.scrollTo(0,0)}
+// Message inside the sign-up / log-in form, next to the button that was tapped (a toast alone is easy to miss)
+function onbMsg(html,ok){const f=document.querySelector("#onb .onbf")||document.querySelector("#onb .okbox");if(!f)return;let m=$("#onbmsg");if(!m){m=document.createElement("p");m.id="onbmsg";const b=f.querySelector(".submit");f.insertBefore(m,b||null)}m.className="onbmsg"+(ok?" ok":"");m.setAttribute("role","alert");m.innerHTML=html;m.scrollIntoView({block:"nearest"})}
+function openOnb(step,why){if(step!=="login"&&why===undefined)S.onbWhy="";if(why!==undefined){S.onbWhy=why;S.onbBack=true}if((!step||step==="0")&&!S.lang)step="lang";S.onbStep=step||"0";$("#onb").innerHTML=onbHTML(S.onbStep);$("#onb").hidden=false;$("#onb").scrollTop=0}
+function finishOnb(){S.onb=true;persist();$("#onb").hidden=true;S.onbWhy="";
+ if(S.onbBack&&S.me.role==="user"){S.onbBack=false;render();return}   // came from a button that needs an account: go back to where they were
+ S.onbBack=false;closeSheet();S.nav=S.me.role==="user"?"brands":"me";render();window.scrollTo(0,0)}
 function openBrandEdit(id){const b=B(id),ph=b.philosophy||{};S.draft={avatar:b.avatar||"",cover:b.cover||""};
  openSheet(`<div class="sbar"><button class="back" ${S.nav==="me"?"data-close":`data-brand="${id}"`}>‹ ${L("取消","Cancel")}</button><span style="font-size:12px;color:var(--muted)">${L("编辑品牌主页","Edit brand page")}</span></div>
  <form id="bef" data-id="${id}">
@@ -898,10 +909,12 @@ document.addEventListener("input",e=>{if(e.target.id==="fc"&&!(S.cimgs||[]).leng
 document.addEventListener("scroll",e=>{if(e.target.id!=="gal")return;const g=e.target,n=Math.round(g.scrollLeft/g.clientWidth)+1,c=$("#gcount");if(c)c.textContent=n+"/"+g.children.length},true);
 document.addEventListener("click",async e=>{const t=e.target.closest("button");if(!e.target.closest(".pown"))closePmenu();if(!t)return;const d=t.dataset;
  if(t.id==="tact"){if(t.dataset.act==="search"){S.searchOpen=!S.searchOpen;if(!S.searchOpen){S.q="";$("#q").value=""}render();if(S.searchOpen)$("#q").focus()}else if(t.dataset.act==="settings")openSettings();return}
- if(d.onb){openOnb(d.onb);return}
+ if(d.onb){if($("#onb").hidden)S.onbBack=true;openOnb(d.onb);return}
  if(d.onbdone){finishOnb();return}
  if(d.lang){setLang(d.lang);if(!$("#onb").hidden&&S.onbStep==="lang"){render();openOnb("0")}else{render();if(!$("#sheet").hidden)openSettings()}return}
- if(d.onbskip){S.onb=true;try{localStorage.setItem("bc-onb","1")}catch(e){}$("#onb").hidden=true;S.nav="brands";render();return}
+ if(d.onbcancel){S.onbBack=false;S.onbWhy="";$("#onb").hidden=true;return}
+ if(d.resend){resendFlow();return}
+ if(d.onbskip){S.onbBack=false;S.onb=true;try{localStorage.setItem("bc-onb","1")}catch(e){}$("#onb").hidden=true;S.nav="brands";render();return}
  if(d.forgot){forgotFlow();return}
  if(d.logout){logoutFlow();return}
  if(d.reonb){closeSheet();openOnb("0");return}
@@ -1021,7 +1034,7 @@ const STRF=["name","cn","cat","units","fee","royalty","ad","invest","to_franchis
 const pname=id=>(S.people[id]||{}).name||L("用户","User");
 const GUEST=()=>({name:L("游客","Guest"),role:"user"});
 function fmtTime(ts){const d=new Date(ts),n=new Date();if(d.toDateString()===n.toDateString())return d.toTimeString().slice(0,5);const days=Math.floor((n-d)/864e5);return days<7?(S.lang==="en"?["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]:["周日","周一","周二","周三","周四","周五","周六"])[d.getDay()]:`${d.getMonth()+1}/${d.getDate()}`}
-function needAuth(msg){if(S.cloud&&!S.uid){toast(msg||L("登录后才能操作","Please log in first"));closeSheet();openOnb("login");return true}return false}
+function needAuth(msg){if(S.cloud&&!S.uid){openOnb("login",msg||L("登录后才能操作","Please log in first"));return true}return false}
 function cloudErr(e,what){console.error(what,e);toast(L((what||"操作")+"没成功：","Couldn’t "+({"同步":"sync","评论":"comment","发布":"post","发起私信":"start the chat","发送":"send","保存":"save","上传":"upload","删除":"delete"}[what]||"do that")+": ")+((e&&e.message)||L("网络问题，稍后再试","network problem, try again later")))}
 const siteURL=()=>location.href.split("#")[0].split("?")[0];
 
@@ -1157,19 +1170,31 @@ async function cSaveBrandPage(id,e){try{const av=await upMedia(e.avatar,"brand-a
 
 // ── sign up / log in ──
 const credHTML=()=>S.cloud?`<label>${T("邮箱")}<input type="email" id="oem" required autocomplete="email" placeholder="${S.lang==="en"?"Used to log in and reset your password":"用来登录和找回密码"}"></label><label>${S.lang==="en"?"Password (at least 6 characters)":"密码（至少 6 位）"}<input type="password" id="opw" minlength="6" required autocomplete="new-password"></label>`:"";
+// Supabase errors come in English; say the common ones in the user's language
+function authErr(e,other){const m=String(e&&e.message||"");
+ if(/after (\d+) seconds/i.test(m)){const n=m.match(/after (\d+) seconds/i)[1];return L(`太快了，请 ${n} 秒后再试`,`Too fast. Please try again in ${n} seconds.`)}
+ if(/rate limit|too many/i.test(m))return L("试得太频繁了，请过一会儿再试","Too many tries. Please wait a while and try again.");
+ if(/fetch|network/i.test(m))return L("网络连不上，请检查网络后再试","No connection. Check your network and try again.");
+ if(/password/i.test(m))return L("密码不符合要求，至少 6 位，不要太简单","Choose a stronger password with at least 6 characters.");
+ if(/email.*invalid|invalid.*email|validate email/i.test(m))return L("邮箱格式不对，请检查一下","That email doesn’t look right. Please check it.");
+ return other}
 async function signUpFlow(pd){
  const email=$("#oem").value.trim(),password=$("#opw").value,btn=document.querySelector("#onb .submit");btn.disabled=true;const lab=btn.textContent;btn.textContent=L("提交中…","Submitting…");
  S.busyAuth=true;const {file,...rest}=pd;S.pendFile=file||null;try{localStorage.setItem("bc-pending",JSON.stringify(rest))}catch(e){}
- const {data,error}=await sb.auth.signUp({email,password,options:{data:{name:pd.name,lang:S.lang==="en"?"en":"zh"},emailRedirectTo:siteURL()}});
- if(error){S.busyAuth=false;btn.disabled=false;btn.textContent=lab;toast(/registered|exists/i.test(error.message)?L("这个邮箱已经注册过，请直接登录","This email is already registered. Please log in."):L("注册没成功：","Sign-up failed: ")+error.message);return}
+ let {data,error}=await sb.auth.signUp({email,password,options:{data:{name:pd.name,lang:S.lang==="en"?"en":"zh"},emailRedirectTo:siteURL()}});
+ // With email confirmation on, Supabase answers an already registered address with a user that has no identities and sends no email
+ if(!error&&data&&!data.session&&data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length)error={message:"already registered"};
+ if(error){S.busyAuth=false;btn.disabled=false;btn.textContent=lab;onbMsg(/registered|exists/i.test(error.message)?L("这个邮箱已经注册过。","This email is already registered.")+`<button type="button" class="linkbtn" data-onb="login">${L("去登录","Log in")}</button>`:esc(authErr(error,L("注册没成功，请再试一次","Sign-up didn’t go through. Please try again."))));return}
  if(data.session){await loadMe(data.user);await loadAll();S.busyAuth=false;if(pd.role==="user"){finishOnb();toast(T("欢迎来到商链！"))}else openOnb("ok");return}
  S.busyAuth=false;S.pendEmail=email;openOnb("mail")}
 async function loginFlow(){const email=$("#lem").value.trim(),password=$("#lpw").value,btn=document.querySelector("#onb .submit");btn.disabled=true;btn.textContent=L("登录中…","Logging in…");
  S.busyAuth=true;const {data,error}=await sb.auth.signInWithPassword({email,password});
- if(error){S.busyAuth=false;btn.disabled=false;btn.textContent=T("登录");toast(/confirm/i.test(error.message)?L("邮箱还没确认，请先点确认邮件里的链接","Please confirm your email first — tap the link we sent you."):L("邮箱或密码不对","Wrong email or password"));return}
+ if(error){S.busyAuth=false;btn.disabled=false;btn.textContent=T("登录");if(/confirm/i.test(error.message)){S.pendEmail=email;onbMsg(L("邮箱还没确认，请先点确认邮件里的链接。","Please confirm your email first. Tap the link we sent you.")+`<button type="button" class="linkbtn" data-resend="1">${L("重新发送","Send again")}</button>`)}else onbMsg(esc(/credential|invalid/i.test(error.message)?L("邮箱或密码不对，请再试一次","Wrong email or password. Please try again."):authErr(error,L("登录没成功，请再试一次","Login didn’t go through. Please try again."))));return}
  await loadMe(data.user);await loadAll();S.busyAuth=false;finishOnb();toast(T("欢迎回来，")+S.me.name)}
-async function forgotFlow(){const email=($("#lem")||{}).value;if(!email||!email.includes("@")){toast(L("先在上面填好邮箱","Enter your email above first"));return}
- const {error}=await sb.auth.resetPasswordForEmail(email.trim(),{redirectTo:siteURL()});toast(error?L("发送没成功：","Couldn’t send: ")+error.message:L("重设密码的邮件已发出，请查收","Password reset email sent"))}
+async function forgotFlow(){const email=($("#lem")||{}).value;if(!email||!email.includes("@")){onbMsg(L("先在上面填好邮箱，再点「忘记密码」","Enter your email above, then tap “Forgot password”"));$("#lem").focus();return}
+ const {error}=await sb.auth.resetPasswordForEmail(email.trim(),{redirectTo:siteURL()});onbMsg(esc(error?authErr(error,L("发送没成功，请再试一次","Couldn’t send it. Please try again.")):L("如果这个邮箱注册过，重设密码的邮件已经发出，请查收","If this email has an account, a password reset link is on its way")),!error)}
+async function resendFlow(){if(!S.pendEmail)return;const {error}=await sb.auth.resend({type:"signup",email:S.pendEmail,options:{emailRedirectTo:siteURL()}});
+ onbMsg(esc(error?authErr(error,L("发送没成功，请再试一次","Couldn’t send it. Please try again.")):L("已重新发送到 ","Sent again to ")+S.pendEmail),!error)}
 function openReset(){openSheet(`<div class="sbar"><button class="back" data-close>‹ ${L("取消","Cancel")}</button><span style="font-size:12px;color:var(--muted)">${L("设置新密码","New password")}</span></div>
  <form id="rpf"><label>${L("新密码（至少 6 位）","New password (at least 6 characters)")}<input type="password" id="rpw" minlength="6" required autocomplete="new-password"></label><button class="submit" type="submit">${L("保存新密码","Save new password")}</button></form>`)}
 async function logoutFlow(){await sb.auth.signOut();S.uid=null;S.me=GUEST();closeSheet();S.nav="brands";await loadAll();render();toast(L("已退出登录","Logged out"))}
